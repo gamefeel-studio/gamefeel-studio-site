@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keyboard Layout Rebind Reference</title>
-<meta name="description" content="In-game keyboard, mouse and gamepad rebinding for Unreal Engine Enhanced Input: a ready-made controls menu, conflict handling, reset and saved player settings, without editing your mapping contexts.">
+<meta name="description" content="In-game keyboard, mouse and gamepad rebinding for Unreal Engine Enhanced Input: a ready-made controls menu, conflict handling, reset and saved player settings. One right-click prepares your mapping contexts.">
 <link rel="canonical" href="https://gamefeelstudio.com/keyboardlayout/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,14 +130,14 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
 <main>
   <a class="back" href="../">&larr; GameFeel Studio</a>
   <h1>Keyboard Layout Rebind</h1>
-  <p class="lede">In-game keyboard, mouse and gamepad rebinding for Enhanced Input: a ready-made controls menu with primary, secondary and gamepad keys, conflict handling, reset and saved player settings, without editing your mapping contexts.</p>
+  <p class="lede">In-game keyboard, mouse and gamepad rebinding for Enhanced Input: a ready-made controls menu with primary, secondary and gamepad keys, conflict handling, reset and saved player settings. One right-click prepares your mapping contexts.</p>
   <p class="facts">Unreal Engine 5.8 · Enhanced Input user settings · Blueprint and C++</p>
 
   <h2>How it works</h2>
   <p>Keyboard Layout Rebind is a local player subsystem on top of Enhanced Input user settings. It registers the mapping contexts your game activates, lists their commands, and writes the player’s choices to their key profile, which Enhanced Input saves and applies.</p>
   <ul>
     <li><strong>Every active context, automatically.</strong> Contexts added through Enhanced Input are registered as they become active. Commands stay editable while their context is inactive, so gameplay keys can be changed from a pause menu.</li>
-    <li><strong>No asset edits.</strong> Mappings without player-mappable settings get them on a transient copy of the context. Your Input Mapping Context assets are never modified. Mappings set to <em>Ignore Settings</em> stay private.</li>
+    <li><strong>Standard Enhanced Input settings.</strong> The menu edits the commands named by <em>Player Mappable Key Settings</em>. <strong>Prepare for Rebinding</strong> writes the missing ones into your contexts, visibly and once; nothing is copied at runtime. Mappings set to <em>Ignore Settings</em> stay private.</li>
     <li><strong>Primary, secondary and gamepad keys.</strong> Each command has two keyboard or mouse columns and a gamepad column, a clear button per column and a reset to the default keys. The gamepad column only accepts gamepad buttons, the others only keyboard keys and mouse buttons.</li>
     <li><strong>One row per command, every device.</strong> An action bound to <span class="mono">F</span> and to the gamepad’s bottom face button is one row: F in Primary, the button in Gamepad. Changing one never touches the other.</li>
     <li><strong>Conflicts the player decides.</strong> A key already in use opens a dialog: <em>Replace</em> moves it, <em>Keep both</em> shares it, <em>Cancel</em> leaves everything as it was. Commands that are not player-mappable can share a key but are never silently cleared.</li>
@@ -149,9 +149,20 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
   <ol>
     <li>Enable <strong>Keyboard Layout Rebind</strong> and restart the editor.</li>
     <li>Check that <strong>Project Settings &rarr; Engine &rarr; Enhanced Input &rarr; Enable User Settings</strong> is on (it is by default).</li>
-    <li>In <strong>Project Settings &rarr; Plugins &rarr; Keyboard Layout Rebind</strong>, keep <strong>Auto Register Player Mappable Contexts</strong> and <strong>Auto Prepare Player Mappings</strong> on.</li>
+    <li>Right-click each Input Mapping Context in the Content Browser &rarr; <strong>Prepare for Rebinding</strong>, then save it (see <a href="#prepare">Preparing your contexts</a>). Contexts that already have Player Mappable Key Settings on every binding need nothing.</li>
     <li>Open the menu from your game: <span class="mono">Create Widget</span> with class <span class="mono">WBP_RebindMenu</span> and <span class="mono">Owning Player</span> set to your player controller, then <span class="mono">Add to Viewport</span>.</li>
   </ol>
+
+  <h2 id="prepare">Preparing your contexts</h2>
+  <p>Enhanced Input only rebinds and saves a mapping that has <em>Player Mappable Key Settings</em>: their <span class="mono">Name</span> is the command the player’s key is saved under. <strong>Prepare for Rebinding</strong> adds them to the mappings that have none, in the asset, as <em>Override Settings</em> on each mapping:</p>
+  <ul>
+    <li>A mapping with the same effect as a command that already has settings joins it: gamepad <span class="mono">A</span> next to <span class="mono">F</span> becomes the gamepad key of <em>Interact</em>.</li>
+    <li>An action with a single command is named after the action: <span class="mono">IA_Interact</span> &rarr; <span class="mono">Interact</span>.</li>
+    <li>An action with several commands, such as the four directions of a 2D move action, gets one per command, named after its key: <span class="mono">Move_W</span>, shown <em>Move - W</em>. Rename the display names freely (<em>Move - Forward</em>).</li>
+    <li>Existing settings are never changed. The command is undoable with <span class="mono">Ctrl+Z</span>; save the context to keep it.</li>
+  </ul>
+  <p>The console command <span class="mono">KeyboardLayoutRebind.PrepareForRebinding</span> does the same for the contexts given as arguments (<span class="mono">/Game/Input/IMC_Default</span>), or for every context under <span class="mono">/Game</span> without arguments. In game, a context with bindings still unprepared logs a warning naming it.</p>
+  <p>Changing a settings <span class="mono">Name</span> later forgets the keys players saved for that command; display names can change at any time.</p>
 
   <h2 id="menu">The rebind menu</h2>
   <p><span class="mono">/KeyboardLayoutRebind/Widgets/WBP_RebindMenu</span> is a complete controls screen. Open it from your own pause flow:</p>
@@ -247,7 +258,7 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
       <table class="fields">
         <tr><td class="sig">GetRebindMenuMappings</td><td class="doc">One mapping per command for a menu: active contexts by priority, then, with <span class="mono">Include Inactive</span>, the other registered contexts. <span class="mono">Include Read Only</span> adds analog axis commands.</td></tr>
         <tr><td class="sig">GetActivePlayerMappableMappings</td><td class="doc">Every player-mappable mapping of the active contexts, one entry per key.</td></tr>
-        <tr><td class="sig pure">GetBindingDisplayName</td><td class="doc">Pure · the name to show for a command. Commands prepared from one action split by direction also show their default key, such as <span class="mono">Move / W</span>.</td></tr>
+        <tr><td class="sig pure">GetBindingDisplayName</td><td class="doc">Pure · the name to show for a command. Commands generated at runtime by <em>Auto Prepare Player Mappings</em> from one action split by direction also show their default key, such as <span class="mono">Move / W</span>.</td></tr>
         <tr><td class="sig pure">GetKeyForBinding</td><td class="doc">Pure · the current key of a command column (<span class="mono">Primary</span>, <span class="mono">Secondary</span> or <span class="mono">Gamepad</span>), or an invalid key.</td></tr>
         <tr><td class="sig pure">CanEditBinding</td><td class="doc">Pure · true when the player can rebind the command: it has keys and none of them is an analog axis.</td></tr>
         <tr><td class="sig pure">IsKeyAllowedInSlot</td><td class="doc">Pure · true when a key fits a column: keyboard keys and mouse buttons for Primary and Secondary, gamepad buttons for Gamepad.</td></tr>
@@ -302,14 +313,14 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
     <div class="body">
       <table class="fields">
         <tr><td class="sig">Auto Register Player Mappable Contexts</td><td class="doc">Register every active context that contains player-mappable bindings with the player’s user settings. On by default.</td></tr>
-        <tr><td class="sig">Auto Prepare Player Mappings</td><td class="doc">Give mappings without player-mappable settings a command of their own, on a transient copy of the context. On by default.</td></tr>
+        <tr><td class="sig">Auto Prepare Player Mappings</td><td class="doc">Prototyping fallback: give unprepared mappings a command at runtime, on a transient copy of the context, with generated names (<span class="mono">KL_&lt;Action&gt;_&lt;hash&gt;</span>). Off by default; prefer <a href="#prepare">Prepare for Rebinding</a>.</td></tr>
       </table>
     </div>
   </div>
 
   <h2 id="notes">Notes</h2>
   <ul>
-    <li>Prepared commands are named <span class="mono">KL_&lt;Action&gt;_&lt;hash&gt;</span> and keep the same name between sessions, so saved keys are restored. Give a mapping its own player-mappable settings in the context asset to choose the name and display name yourself.</li>
+    <li>With <em>Auto Prepare Player Mappings</em>, generated names change when the context, the action or the modifiers change, and the keys saved under the old name are lost. Prepare the contexts before shipping.</li>
     <li>Commands with a display name set in their player-mappable settings show that name; others show the input action name (<span class="mono">IA_MoveForward</span> &rarr; <em>Move Forward</em>).</li>
     <li>Works on every platform supported by Enhanced Input user settings.</li>
   </ul>
