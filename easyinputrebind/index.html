@@ -159,6 +159,8 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
     <li>A mapping with the same effect as a command that already has settings joins it: gamepad <span class="mono">A</span> next to <span class="mono">F</span> becomes the gamepad key of <em>Interact</em>.</li>
     <li>An action with a single command is named after the action: <span class="mono">IA_Interact</span> &rarr; <span class="mono">Interact</span>.</li>
     <li>An action with several commands, such as the four directions of a 2D move action, gets one per command, named after its key: <span class="mono">Move_W</span>, shown <em>Move - W</em>. Rename the display names freely (<em>Move - Forward</em>).</li>
+    <li>Separate keyboard and gamepad contexts work the same way: commands already prepared in the project’s other contexts are joined, so gamepad D-pad Up in <span class="mono">IMC_Gamepad</span> becomes the gamepad key of <em>Move - W</em> from <span class="mono">IMC_Keyboard</span>. Select all your contexts and prepare them together: keyboard contexts are prepared first.</li>
+    <li>Settings that have no <span class="mono">Name</span> get one; their display name and category are kept.</li>
     <li>Existing settings are never changed. The command is undoable with <span class="mono">Ctrl+Z</span>; save the context to keep it.</li>
   </ul>
   <p>The console command <span class="mono">EasyInputRebind.PrepareForRebinding</span> does the same for the contexts given as arguments (<span class="mono">/Game/Input/IMC_Default</span>), or for every context under <span class="mono">/Game</span> without arguments. In game, a context with bindings still unprepared logs a warning naming it.</p>
