@@ -157,7 +157,7 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
   <p><span class="mono">/KeyboardLayoutRebind/Widgets/WBP_RebindMenu</span> is a complete controls screen. Open it from your own pause flow:</p>
   <ul>
     <li>It lists one row per command, in context priority order, and rebuilds the list when a context is added or removed.</li>
-    <li>The player clicks a key, presses the new key or gamepad button, and the change is applied and saved. <span class="mono">Escape</span> cancels a key capture.</li>
+    <li>The player clicks a key, presses the new key or gamepad button, and the change is applied and saved. <span class="mono">Escape</span> or gamepad <span class="mono">Start</span> cancels a key capture (neither can be bound). Gamepad <span class="mono">X</span> (Face Button Left) clears the focused key.</li>
     <li>The <strong>Gamepad</strong> column shows buttons without the redundant “Gamepad” prefix (<em>Face Button Bottom</em>, <em>Left Trigger</em>…).</li>
     <li><em>Show axes (read-only)</em> adds the analog axis bindings to the list.</li>
     <li><strong>Resume</strong> or <span class="mono">Escape</span> calls <span class="mono">Close Menu</span>: it unpauses the game, hides the cursor, restores game-only input and removes the menu.</li>
@@ -197,7 +197,7 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
     <div class="body">
       <table class="fields">
         <tr><td class="sig">ConflictMessage</td><td class="doc">Bound widget · <span class="mono">Text Block</span> listing the commands that use the key.</td></tr>
-        <tr><td class="sig">Replace / Keep / Cancel</td><td class="doc">Bound widgets · <span class="mono">Button</span> for each choice. Replace is disabled when a conflicting command cannot be changed. <span class="mono">Escape</span> cancels.</td></tr>
+        <tr><td class="sig">Replace / Keep / Cancel</td><td class="doc">Bound widgets · <span class="mono">Button</span> for each choice. Replace is disabled when a conflicting command cannot be changed. <span class="mono">Escape</span>, gamepad <span class="mono">Start</span> or <span class="mono">B</span> cancels.</td></tr>
         <tr><td class="sig">Choose</td><td class="doc">Closes the dialog and reports a choice, for custom buttons. <span class="mono">Reject</span> means cancelled.</td></tr>
       </table>
     </div>
