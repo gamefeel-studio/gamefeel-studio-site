@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keyboard Auto Layout Reference</title>
-<meta name="description" content="Adapt Unreal Engine Enhanced Input keyboard bindings to the player's Windows keyboard layout by physical key position, with a saved player override and layout-aware key prompts.">
+<title>Keyboard Auto Layout: every keyboard, zero setup</title>
+<meta name="description" content="Unreal Engine plugin: Enhanced Input keyboard bindings follow every player's keyboard by physical key position. WASD becomes ZQSD on AZERTY and stays WASD on Russian or Japanese keyboards. Enable it and play, no setup.">
 <link rel="canonical" href="https://gamefeelstudio.com/keyboardautolayout/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,17 +69,6 @@ table.fields .event { color: #a83a32; }
 table.fields .doc { color: var(--ink-2); font-size: 14px; }
 footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
 
-/* Keyboard diagram: the whole plugin in one picture -- same fingers, different letters. */
-.diagram { margin: 18px 0; }
-.diagram svg { width: 100%; height: auto; max-width: 620px; display: block; margin: 0 auto; }
-.key { fill: var(--surface-2); stroke: var(--line); }
-.key.hl { fill: var(--accent); stroke: var(--accent-ink); }
-.key-label { font: 600 13px var(--f-mono); fill: var(--ink-2); text-anchor: middle; dominant-baseline: central; }
-.key-label.hl { fill: #fff; }
-.diagram-label { font: 700 17px var(--f-display); fill: var(--ink); text-anchor: middle; }
-.diagram-caption { font: 700 13px var(--f-mono); fill: var(--accent-ink); text-anchor: middle; }
-.diagram-arrow { font: 400 26px var(--f-body); fill: var(--ink-3); text-anchor: middle; }
-.diagram-arrow-label { font: 500 10.5px var(--f-mono); fill: var(--ink-3); text-anchor: middle; }
 .note {
   margin: 14px 0 0; padding: 9px 12px; border-left: 3px solid var(--accent);
   background: var(--surface-2); border-radius: 0 6px 6px 0; font-size: 13.5px; color: var(--ink-2);
@@ -124,137 +113,94 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
   .wire i { width: 3px; height: 100%; order: -1; }
   .wire i::after { right: auto; left: -5px; top: auto; bottom: -2px; border-left: 6.5px solid transparent; border-right: 6.5px solid transparent; border-top: 9px solid #cfd3d9; border-bottom: 0; }
 }
+
+/* Hero */
+.tagline { font: 700 30px/1.1 var(--f-display); margin: 4px 0 12px; color: var(--accent-ink); }
+.facts { margin-bottom: 28px; }
+/* Mini keyboards: same physical keys lit on every layout. */
+.kb { display: block; width: 100%; height: auto; }
+.key { fill: var(--surface-2); stroke: var(--line); }
+.key.hl { fill: var(--accent); stroke: var(--accent-ink); }
+.key-label { font: 600 12px var(--f-mono); fill: var(--ink-2); text-anchor: middle; dominant-baseline: central; }
+.key-label.hl { fill: #fff; }
+.showcase { display: grid; grid-template-columns: 1fr 44px 2fr; align-items: center; gap: 12px; margin: 8px 0 10px; }
+.kbcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px 8px; }
+.kbcard.src { border: 2px solid var(--accent); }
+.kbcard .who { font: 600 11px var(--f-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 2px; }
+.kbcard .lay { font: 700 17px/1.2 var(--f-display); margin: 0 0 6px; }
+.kbcard .move { font: 600 13px var(--f-mono); color: var(--accent-ink); margin: 6px 0 0; text-align: center; }
+.players { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.arrow { font: 400 34px var(--f-body); color: var(--ink-3); text-align: center; }
+.caption { text-align: center; color: var(--ink-3); font-size: 14px; margin: 0 0 8px; }
+@media (max-width: 680px) {
+  .showcase { grid-template-columns: 1fr; }
+  .arrow { transform: rotate(90deg); line-height: 1; }
+}
+@media (max-width: 460px) { .players { grid-template-columns: 1fr; } }
+/* Two-step setup */
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 12px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; gap: 14px; align-items: center; }
+.step .n { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 22px/40px var(--f-display); text-align: center; }
+.step strong { display: block; font: 700 20px/1.15 var(--f-display); color: var(--ink); }
+.step span { color: var(--ink-2); font-size: 14px; }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+/* Feature tiles */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+.feat svg { width: 26px; height: 26px; color: var(--accent); display: block; margin-bottom: 8px; }
+.feat strong { display: block; font: 700 18px/1.15 var(--f-display); margin-bottom: 4px; }
+.feat p { margin: 0; font-size: 14px; }
+@media (max-width: 720px) { .features { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 460px) { .features { grid-template-columns: 1fr; } }
+/* Collapsed reference */
+details.ref { margin-top: 48px; }
+details.ref > summary { cursor: pointer; font: 700 26px/1.1 var(--f-display); border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 14px; list-style: none; }
+details.ref > summary::-webkit-details-marker { display: none; }
+details.ref > summary::after { content: "  +"; color: var(--accent); }
+details.ref[open] > summary::after { content: "  \2212"; }
+.small { font-size: 14px; }
 </style>
 <body>
 <main>
   <a class="back" href="../">&larr; GameFeel Studio</a>
   <h1>Keyboard Auto Layout</h1>
-  <p class="lede">Adapt Enhanced Input keyboard bindings to the player’s keyboard layout. WASD authored on QWERTY becomes ZQSD on French AZERTY, without touching your mapping contexts.</p>
-  <p class="facts">Unreal Engine 5.8 · Windows (Win64) · Enhanced Input</p>
+  <p class="tagline">One set of bindings. Every keyboard in the world.</p>
+  <p class="lede">Your WASD stays under the player’s left hand on AZERTY, QWERTZ, Dvorak, Russian or Japanese keyboards. Enable the plugin and press Play: no setup, and your mapping contexts are never touched.</p>
+  <p class="facts">Unreal Engine 5.8 · Windows (Win64) · Enhanced Input · Blueprint &amp; C++</p>
 
-  <h2>How it works</h2>
-  <p>Author your bindings for one reference layout. Keyboard Auto Layout detects the Windows keyboard layout and gives every keyboard binding the key at the same physical position.</p>
-
-  <div class="diagram">
-    <svg viewBox="0 0 900 150" role="img" aria-label="QWERTY keyboard with W, A, S, D highlighted, auto-translating to AZERTY with Z, Q, S, D highlighted in the same positions">
-      <g transform="translate(10,40)">
-        <text class="diagram-label" x="197" y="-16">QWERTY</text>
-        <g>
-          <rect class="key" x="0" y="0" width="34" height="34" rx="6"/><text class="key-label" x="17" y="17">Q</text>
-          <rect class="key hl" x="40" y="0" width="34" height="34" rx="6"/><text class="key-label hl" x="57" y="17">W</text>
-          <rect class="key" x="80" y="0" width="34" height="34" rx="6"/><text class="key-label" x="97" y="17">E</text>
-          <rect class="key" x="120" y="0" width="34" height="34" rx="6"/><text class="key-label" x="137" y="17">R</text>
-          <rect class="key" x="160" y="0" width="34" height="34" rx="6"/><text class="key-label" x="177" y="17">T</text>
-          <rect class="key" x="200" y="0" width="34" height="34" rx="6"/><text class="key-label" x="217" y="17">Y</text>
-          <rect class="key" x="240" y="0" width="34" height="34" rx="6"/><text class="key-label" x="257" y="17">U</text>
-          <rect class="key" x="280" y="0" width="34" height="34" rx="6"/><text class="key-label" x="297" y="17">I</text>
-          <rect class="key" x="320" y="0" width="34" height="34" rx="6"/><text class="key-label" x="337" y="17">O</text>
-          <rect class="key" x="360" y="0" width="34" height="34" rx="6"/><text class="key-label" x="377" y="17">P</text>
-        </g>
-        <g>
-          <rect class="key hl" x="0" y="40" width="34" height="34" rx="6"/><text class="key-label hl" x="17" y="57">A</text>
-          <rect class="key hl" x="40" y="40" width="34" height="34" rx="6"/><text class="key-label hl" x="57" y="57">S</text>
-          <rect class="key hl" x="80" y="40" width="34" height="34" rx="6"/><text class="key-label hl" x="97" y="57">D</text>
-          <rect class="key" x="120" y="40" width="34" height="34" rx="6"/><text class="key-label" x="137" y="57">F</text>
-          <rect class="key" x="160" y="40" width="34" height="34" rx="6"/><text class="key-label" x="177" y="57">G</text>
-          <rect class="key" x="200" y="40" width="34" height="34" rx="6"/><text class="key-label" x="217" y="57">H</text>
-          <rect class="key" x="240" y="40" width="34" height="34" rx="6"/><text class="key-label" x="257" y="57">J</text>
-          <rect class="key" x="280" y="40" width="34" height="34" rx="6"/><text class="key-label" x="297" y="57">K</text>
-          <rect class="key" x="320" y="40" width="34" height="34" rx="6"/><text class="key-label" x="337" y="57">L</text>
-        </g>
-        <text class="diagram-caption" x="197" y="100">W A S D = Move</text>
-      </g>
-
-      <text class="diagram-arrow" x="450" y="80">&#8594;</text>
-      <text class="diagram-arrow-label" x="450" y="100">auto-translated</text>
-
-      <g transform="translate(480,40)">
-        <text class="diagram-label" x="197" y="-16">AZERTY</text>
-        <g>
-          <rect class="key" x="0" y="0" width="34" height="34" rx="6"/><text class="key-label" x="17" y="17">A</text>
-          <rect class="key hl" x="40" y="0" width="34" height="34" rx="6"/><text class="key-label hl" x="57" y="17">Z</text>
-          <rect class="key" x="80" y="0" width="34" height="34" rx="6"/><text class="key-label" x="97" y="17">E</text>
-          <rect class="key" x="120" y="0" width="34" height="34" rx="6"/><text class="key-label" x="137" y="17">R</text>
-          <rect class="key" x="160" y="0" width="34" height="34" rx="6"/><text class="key-label" x="177" y="17">T</text>
-          <rect class="key" x="200" y="0" width="34" height="34" rx="6"/><text class="key-label" x="217" y="17">Y</text>
-          <rect class="key" x="240" y="0" width="34" height="34" rx="6"/><text class="key-label" x="257" y="17">U</text>
-          <rect class="key" x="280" y="0" width="34" height="34" rx="6"/><text class="key-label" x="297" y="17">I</text>
-          <rect class="key" x="320" y="0" width="34" height="34" rx="6"/><text class="key-label" x="337" y="17">O</text>
-          <rect class="key" x="360" y="0" width="34" height="34" rx="6"/><text class="key-label" x="377" y="17">P</text>
-        </g>
-        <g>
-          <rect class="key hl" x="0" y="40" width="34" height="34" rx="6"/><text class="key-label hl" x="17" y="57">Q</text>
-          <rect class="key hl" x="40" y="40" width="34" height="34" rx="6"/><text class="key-label hl" x="57" y="57">S</text>
-          <rect class="key hl" x="80" y="40" width="34" height="34" rx="6"/><text class="key-label hl" x="97" y="57">D</text>
-          <rect class="key" x="120" y="40" width="34" height="34" rx="6"/><text class="key-label" x="137" y="57">F</text>
-          <rect class="key" x="160" y="40" width="34" height="34" rx="6"/><text class="key-label" x="177" y="57">G</text>
-          <rect class="key" x="200" y="40" width="34" height="34" rx="6"/><text class="key-label" x="217" y="57">H</text>
-          <rect class="key" x="240" y="40" width="34" height="34" rx="6"/><text class="key-label" x="257" y="57">J</text>
-          <rect class="key" x="280" y="40" width="34" height="34" rx="6"/><text class="key-label" x="297" y="57">K</text>
-          <rect class="key" x="320" y="40" width="34" height="34" rx="6"/><text class="key-label" x="337" y="57">L</text>
-        </g>
-        <text class="diagram-caption" x="197" y="100">Z Q S D = Move</text>
-      </g>
-    </svg>
+  <div class="showcase">
+    <div class="kbcard src"><p class="who">You author</p><p class="lay">QWERTY</p><svg class="kb" viewBox="0 0 296 86" role="img" aria-label="QWERTY keyboard, the keys W A S D lit"><rect class="key" x="0" y="0" width="26" height="26" rx="5"/><text class="key-label" x="13.0" y="13.0">Q</text><rect class="key hl" x="30" y="0" width="26" height="26" rx="5"/><text class="key-label hl" x="43.0" y="13.0">W</text><rect class="key" x="60" y="0" width="26" height="26" rx="5"/><text class="key-label" x="73.0" y="13.0">E</text><rect class="key" x="90" y="0" width="26" height="26" rx="5"/><text class="key-label" x="103.0" y="13.0">R</text><rect class="key" x="120" y="0" width="26" height="26" rx="5"/><text class="key-label" x="133.0" y="13.0">T</text><rect class="key" x="150" y="0" width="26" height="26" rx="5"/><text class="key-label" x="163.0" y="13.0">Y</text><rect class="key" x="180" y="0" width="26" height="26" rx="5"/><text class="key-label" x="193.0" y="13.0">U</text><rect class="key" x="210" y="0" width="26" height="26" rx="5"/><text class="key-label" x="223.0" y="13.0">I</text><rect class="key" x="240" y="0" width="26" height="26" rx="5"/><text class="key-label" x="253.0" y="13.0">O</text><rect class="key" x="270" y="0" width="26" height="26" rx="5"/><text class="key-label" x="283.0" y="13.0">P</text><rect class="key hl" x="8" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="21.0" y="43.0">A</text><rect class="key hl" x="38" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="51.0" y="43.0">S</text><rect class="key hl" x="68" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="81.0" y="43.0">D</text><rect class="key" x="98" y="30" width="26" height="26" rx="5"/><text class="key-label" x="111.0" y="43.0">F</text><rect class="key" x="128" y="30" width="26" height="26" rx="5"/><text class="key-label" x="141.0" y="43.0">G</text><rect class="key" x="158" y="30" width="26" height="26" rx="5"/><text class="key-label" x="171.0" y="43.0">H</text><rect class="key" x="188" y="30" width="26" height="26" rx="5"/><text class="key-label" x="201.0" y="43.0">J</text><rect class="key" x="218" y="30" width="26" height="26" rx="5"/><text class="key-label" x="231.0" y="43.0">K</text><rect class="key" x="248" y="30" width="26" height="26" rx="5"/><text class="key-label" x="261.0" y="43.0">L</text><rect class="key" x="20" y="60" width="26" height="26" rx="5"/><text class="key-label" x="33.0" y="73.0">Z</text><rect class="key" x="50" y="60" width="26" height="26" rx="5"/><text class="key-label" x="63.0" y="73.0">X</text><rect class="key" x="80" y="60" width="26" height="26" rx="5"/><text class="key-label" x="93.0" y="73.0">C</text><rect class="key" x="110" y="60" width="26" height="26" rx="5"/><text class="key-label" x="123.0" y="73.0">V</text><rect class="key" x="140" y="60" width="26" height="26" rx="5"/><text class="key-label" x="153.0" y="73.0">B</text><rect class="key" x="170" y="60" width="26" height="26" rx="5"/><text class="key-label" x="183.0" y="73.0">N</text><rect class="key" x="200" y="60" width="26" height="26" rx="5"/><text class="key-label" x="213.0" y="73.0">M</text></svg><p class="move">W A S D = Move</p></div>
+    <div class="arrow" aria-hidden="true">&#8594;</div>
+    <div class="players">
+      <div class="kbcard"><p class="who">Player in France</p><p class="lay">AZERTY</p><svg class="kb" viewBox="0 0 296 86" role="img" aria-label="AZERTY keyboard, the keys Z Q S D lit"><rect class="key" x="0" y="0" width="26" height="26" rx="5"/><text class="key-label" x="13.0" y="13.0">A</text><rect class="key hl" x="30" y="0" width="26" height="26" rx="5"/><text class="key-label hl" x="43.0" y="13.0">Z</text><rect class="key" x="60" y="0" width="26" height="26" rx="5"/><text class="key-label" x="73.0" y="13.0">E</text><rect class="key" x="90" y="0" width="26" height="26" rx="5"/><text class="key-label" x="103.0" y="13.0">R</text><rect class="key" x="120" y="0" width="26" height="26" rx="5"/><text class="key-label" x="133.0" y="13.0">T</text><rect class="key" x="150" y="0" width="26" height="26" rx="5"/><text class="key-label" x="163.0" y="13.0">Y</text><rect class="key" x="180" y="0" width="26" height="26" rx="5"/><text class="key-label" x="193.0" y="13.0">U</text><rect class="key" x="210" y="0" width="26" height="26" rx="5"/><text class="key-label" x="223.0" y="13.0">I</text><rect class="key" x="240" y="0" width="26" height="26" rx="5"/><text class="key-label" x="253.0" y="13.0">O</text><rect class="key" x="270" y="0" width="26" height="26" rx="5"/><text class="key-label" x="283.0" y="13.0">P</text><rect class="key hl" x="8" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="21.0" y="43.0">Q</text><rect class="key hl" x="38" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="51.0" y="43.0">S</text><rect class="key hl" x="68" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="81.0" y="43.0">D</text><rect class="key" x="98" y="30" width="26" height="26" rx="5"/><text class="key-label" x="111.0" y="43.0">F</text><rect class="key" x="128" y="30" width="26" height="26" rx="5"/><text class="key-label" x="141.0" y="43.0">G</text><rect class="key" x="158" y="30" width="26" height="26" rx="5"/><text class="key-label" x="171.0" y="43.0">H</text><rect class="key" x="188" y="30" width="26" height="26" rx="5"/><text class="key-label" x="201.0" y="43.0">J</text><rect class="key" x="218" y="30" width="26" height="26" rx="5"/><text class="key-label" x="231.0" y="43.0">K</text><rect class="key" x="248" y="30" width="26" height="26" rx="5"/><text class="key-label" x="261.0" y="43.0">L</text><rect class="key" x="20" y="60" width="26" height="26" rx="5"/><text class="key-label" x="33.0" y="73.0">W</text><rect class="key" x="50" y="60" width="26" height="26" rx="5"/><text class="key-label" x="63.0" y="73.0">X</text><rect class="key" x="80" y="60" width="26" height="26" rx="5"/><text class="key-label" x="93.0" y="73.0">C</text><rect class="key" x="110" y="60" width="26" height="26" rx="5"/><text class="key-label" x="123.0" y="73.0">V</text><rect class="key" x="140" y="60" width="26" height="26" rx="5"/><text class="key-label" x="153.0" y="73.0">B</text><rect class="key" x="170" y="60" width="26" height="26" rx="5"/><text class="key-label" x="183.0" y="73.0">N</text><rect class="key" x="200" y="60" width="26" height="26" rx="5"/><text class="key-label" x="213.0" y="73.0">,</text></svg><p class="move">Z Q S D</p></div>
+      <div class="kbcard"><p class="who">Player in Germany</p><p class="lay">QWERTZ</p><svg class="kb" viewBox="0 0 296 86" role="img" aria-label="QWERTZ keyboard, the keys W A S D lit"><rect class="key" x="0" y="0" width="26" height="26" rx="5"/><text class="key-label" x="13.0" y="13.0">Q</text><rect class="key hl" x="30" y="0" width="26" height="26" rx="5"/><text class="key-label hl" x="43.0" y="13.0">W</text><rect class="key" x="60" y="0" width="26" height="26" rx="5"/><text class="key-label" x="73.0" y="13.0">E</text><rect class="key" x="90" y="0" width="26" height="26" rx="5"/><text class="key-label" x="103.0" y="13.0">R</text><rect class="key" x="120" y="0" width="26" height="26" rx="5"/><text class="key-label" x="133.0" y="13.0">T</text><rect class="key" x="150" y="0" width="26" height="26" rx="5"/><text class="key-label" x="163.0" y="13.0">Z</text><rect class="key" x="180" y="0" width="26" height="26" rx="5"/><text class="key-label" x="193.0" y="13.0">U</text><rect class="key" x="210" y="0" width="26" height="26" rx="5"/><text class="key-label" x="223.0" y="13.0">I</text><rect class="key" x="240" y="0" width="26" height="26" rx="5"/><text class="key-label" x="253.0" y="13.0">O</text><rect class="key" x="270" y="0" width="26" height="26" rx="5"/><text class="key-label" x="283.0" y="13.0">P</text><rect class="key hl" x="8" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="21.0" y="43.0">A</text><rect class="key hl" x="38" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="51.0" y="43.0">S</text><rect class="key hl" x="68" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="81.0" y="43.0">D</text><rect class="key" x="98" y="30" width="26" height="26" rx="5"/><text class="key-label" x="111.0" y="43.0">F</text><rect class="key" x="128" y="30" width="26" height="26" rx="5"/><text class="key-label" x="141.0" y="43.0">G</text><rect class="key" x="158" y="30" width="26" height="26" rx="5"/><text class="key-label" x="171.0" y="43.0">H</text><rect class="key" x="188" y="30" width="26" height="26" rx="5"/><text class="key-label" x="201.0" y="43.0">J</text><rect class="key" x="218" y="30" width="26" height="26" rx="5"/><text class="key-label" x="231.0" y="43.0">K</text><rect class="key" x="248" y="30" width="26" height="26" rx="5"/><text class="key-label" x="261.0" y="43.0">L</text><rect class="key" x="20" y="60" width="26" height="26" rx="5"/><text class="key-label" x="33.0" y="73.0">Y</text><rect class="key" x="50" y="60" width="26" height="26" rx="5"/><text class="key-label" x="63.0" y="73.0">X</text><rect class="key" x="80" y="60" width="26" height="26" rx="5"/><text class="key-label" x="93.0" y="73.0">C</text><rect class="key" x="110" y="60" width="26" height="26" rx="5"/><text class="key-label" x="123.0" y="73.0">V</text><rect class="key" x="140" y="60" width="26" height="26" rx="5"/><text class="key-label" x="153.0" y="73.0">B</text><rect class="key" x="170" y="60" width="26" height="26" rx="5"/><text class="key-label" x="183.0" y="73.0">N</text><rect class="key" x="200" y="60" width="26" height="26" rx="5"/><text class="key-label" x="213.0" y="73.0">M</text></svg><p class="move">W A S D</p></div>
+      <div class="kbcard"><p class="who">Player in Russia</p><p class="lay">ЙЦУКЕН</p><svg class="kb" viewBox="0 0 296 86" role="img" aria-label="Russian keyboard, the keys Ц Ф Ы В lit"><rect class="key" x="0" y="0" width="26" height="26" rx="5"/><text class="key-label" x="13.0" y="13.0">Й</text><rect class="key hl" x="30" y="0" width="26" height="26" rx="5"/><text class="key-label hl" x="43.0" y="13.0">Ц</text><rect class="key" x="60" y="0" width="26" height="26" rx="5"/><text class="key-label" x="73.0" y="13.0">У</text><rect class="key" x="90" y="0" width="26" height="26" rx="5"/><text class="key-label" x="103.0" y="13.0">К</text><rect class="key" x="120" y="0" width="26" height="26" rx="5"/><text class="key-label" x="133.0" y="13.0">Е</text><rect class="key" x="150" y="0" width="26" height="26" rx="5"/><text class="key-label" x="163.0" y="13.0">Н</text><rect class="key" x="180" y="0" width="26" height="26" rx="5"/><text class="key-label" x="193.0" y="13.0">Г</text><rect class="key" x="210" y="0" width="26" height="26" rx="5"/><text class="key-label" x="223.0" y="13.0">Ш</text><rect class="key" x="240" y="0" width="26" height="26" rx="5"/><text class="key-label" x="253.0" y="13.0">Щ</text><rect class="key" x="270" y="0" width="26" height="26" rx="5"/><text class="key-label" x="283.0" y="13.0">З</text><rect class="key hl" x="8" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="21.0" y="43.0">Ф</text><rect class="key hl" x="38" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="51.0" y="43.0">Ы</text><rect class="key hl" x="68" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="81.0" y="43.0">В</text><rect class="key" x="98" y="30" width="26" height="26" rx="5"/><text class="key-label" x="111.0" y="43.0">А</text><rect class="key" x="128" y="30" width="26" height="26" rx="5"/><text class="key-label" x="141.0" y="43.0">П</text><rect class="key" x="158" y="30" width="26" height="26" rx="5"/><text class="key-label" x="171.0" y="43.0">Р</text><rect class="key" x="188" y="30" width="26" height="26" rx="5"/><text class="key-label" x="201.0" y="43.0">О</text><rect class="key" x="218" y="30" width="26" height="26" rx="5"/><text class="key-label" x="231.0" y="43.0">Л</text><rect class="key" x="248" y="30" width="26" height="26" rx="5"/><text class="key-label" x="261.0" y="43.0">Д</text><rect class="key" x="20" y="60" width="26" height="26" rx="5"/><text class="key-label" x="33.0" y="73.0">Я</text><rect class="key" x="50" y="60" width="26" height="26" rx="5"/><text class="key-label" x="63.0" y="73.0">Ч</text><rect class="key" x="80" y="60" width="26" height="26" rx="5"/><text class="key-label" x="93.0" y="73.0">С</text><rect class="key" x="110" y="60" width="26" height="26" rx="5"/><text class="key-label" x="123.0" y="73.0">М</text><rect class="key" x="140" y="60" width="26" height="26" rx="5"/><text class="key-label" x="153.0" y="73.0">И</text><rect class="key" x="170" y="60" width="26" height="26" rx="5"/><text class="key-label" x="183.0" y="73.0">Т</text><rect class="key" x="200" y="60" width="26" height="26" rx="5"/><text class="key-label" x="213.0" y="73.0">Ь</text></svg><p class="move">Ц Ф Ы В = W A S D</p></div>
+      <div class="kbcard"><p class="who">Dvorak typist</p><p class="lay">Dvorak</p><svg class="kb" viewBox="0 0 296 86" role="img" aria-label="Dvorak keyboard, the keys , A O E lit"><rect class="key" x="0" y="0" width="26" height="26" rx="5"/><text class="key-label" x="13.0" y="13.0">&#x27;</text><rect class="key hl" x="30" y="0" width="26" height="26" rx="5"/><text class="key-label hl" x="43.0" y="13.0">,</text><rect class="key" x="60" y="0" width="26" height="26" rx="5"/><text class="key-label" x="73.0" y="13.0">.</text><rect class="key" x="90" y="0" width="26" height="26" rx="5"/><text class="key-label" x="103.0" y="13.0">P</text><rect class="key" x="120" y="0" width="26" height="26" rx="5"/><text class="key-label" x="133.0" y="13.0">Y</text><rect class="key" x="150" y="0" width="26" height="26" rx="5"/><text class="key-label" x="163.0" y="13.0">F</text><rect class="key" x="180" y="0" width="26" height="26" rx="5"/><text class="key-label" x="193.0" y="13.0">G</text><rect class="key" x="210" y="0" width="26" height="26" rx="5"/><text class="key-label" x="223.0" y="13.0">C</text><rect class="key" x="240" y="0" width="26" height="26" rx="5"/><text class="key-label" x="253.0" y="13.0">R</text><rect class="key" x="270" y="0" width="26" height="26" rx="5"/><text class="key-label" x="283.0" y="13.0">L</text><rect class="key hl" x="8" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="21.0" y="43.0">A</text><rect class="key hl" x="38" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="51.0" y="43.0">O</text><rect class="key hl" x="68" y="30" width="26" height="26" rx="5"/><text class="key-label hl" x="81.0" y="43.0">E</text><rect class="key" x="98" y="30" width="26" height="26" rx="5"/><text class="key-label" x="111.0" y="43.0">U</text><rect class="key" x="128" y="30" width="26" height="26" rx="5"/><text class="key-label" x="141.0" y="43.0">I</text><rect class="key" x="158" y="30" width="26" height="26" rx="5"/><text class="key-label" x="171.0" y="43.0">D</text><rect class="key" x="188" y="30" width="26" height="26" rx="5"/><text class="key-label" x="201.0" y="43.0">H</text><rect class="key" x="218" y="30" width="26" height="26" rx="5"/><text class="key-label" x="231.0" y="43.0">T</text><rect class="key" x="248" y="30" width="26" height="26" rx="5"/><text class="key-label" x="261.0" y="43.0">N</text><rect class="key" x="20" y="60" width="26" height="26" rx="5"/><text class="key-label" x="33.0" y="73.0">;</text><rect class="key" x="50" y="60" width="26" height="26" rx="5"/><text class="key-label" x="63.0" y="73.0">Q</text><rect class="key" x="80" y="60" width="26" height="26" rx="5"/><text class="key-label" x="93.0" y="73.0">J</text><rect class="key" x="110" y="60" width="26" height="26" rx="5"/><text class="key-label" x="123.0" y="73.0">K</text><rect class="key" x="140" y="60" width="26" height="26" rx="5"/><text class="key-label" x="153.0" y="73.0">X</text><rect class="key" x="170" y="60" width="26" height="26" rx="5"/><text class="key-label" x="183.0" y="73.0">B</text><rect class="key" x="200" y="60" width="26" height="26" rx="5"/><text class="key-label" x="213.0" y="73.0">M</text></svg><p class="move">, A O E</p></div>
+    </div>
   </div>
-
-  <ul>
-    <li><strong>Every context, as your game uses it.</strong> Each mapping context added through Enhanced Input is adapted with its own priority. Your assets are never modified: the plugin hands Enhanced Input an adapted transient copy.</li>
-    <li><strong>Exact Windows layout.</strong> Translation uses the active Windows layout by scan code, so regional variants (French vs. Belgian AZERTY, Swiss QWERTZ…) and the number and punctuation rows land on the right keys. Built-in QWERTY, AZERTY, QWERTZ and Dvorak tables are the fallback.</li>
-    <li><strong>Instant, event-driven.</strong> Switching layouts with <span class="mono">Win+Space</span> or <span class="mono">Alt+Shift</span> updates the bindings on the next frame, with no polling.</li>
-    <li><strong>Player choices win.</strong> With Enhanced Input user settings, the default keys of player-mappable bindings follow the layout, so a rebinding menu shows and restores the adapted defaults. A key the player customized is kept on every layout.</li>
-  </ul>
-  <p>Mouse, gamepad and keys outside the translated positions (Space, Shift, arrows, F-keys…) keep their authored keys.</p>
+  <p class="caption">Same fingers, whatever is printed on the keys. The plugin reads the player’s Windows layout and moves each binding to the same physical key.</p>
 
   <h2 id="setup">Setup</h2>
-  <ol>
-    <li>Enable <strong>Keyboard Auto Layout</strong> and restart the editor. Enhanced Input is enabled with it.</li>
-    <li>Open <strong>Project Settings &rarr; Plugins &rarr; Keyboard Auto Layout</strong> and set <strong>Base Layout</strong> to the layout your mapping contexts were authored for. The default is US QWERTY.</li>
-    <li>Keep <strong>Auto Apply To Local Players</strong> on and play. Nothing else is needed: the contexts your game adds are adapted automatically.</li>
-  </ol>
-
-  <h2 id="exclusions">Keep specific shortcuts</h2>
-  <p>Some keys should stay literal: <span class="mono">M</span> for the map, <span class="mono">I</span> for the inventory. Add those actions to <strong>Excluded Input Actions</strong> (advanced settings): they keep their authored key in every context, while movement follows the keyboard positions. Add a whole context to <strong>Excluded Mapping Contexts</strong> when all its shortcuts should stay literal.</p>
-
-  <h2 id="player-option">Let the player choose a layout</h2>
-  <p>Some players type on a keyboard that differs from their Windows layout. <strong>Set Layout Override</strong> on the <strong>Keyboard Auto Layout Subsystem</strong> forces a family; <span class="mono">Unknown</span> follows Windows again. With <span class="mono">Save</span> on, the choice is stored in the player’s <span class="mono">GameUserSettings</span> and restored at the next launch.</p>
-  <p>The plugin ships a ready-made option for a settings menu: <span class="mono">/KeyboardAutoLayout/Widgets/WBP_KeyboardLayoutOption</span>, a combo box with <em>Automatic (detected layout)</em>, QWERTY, AZERTY, QWERTZ and Dvorak. Add it to your options screen or duplicate it to restyle it.</p>
-
-  <h2 id="key-prompts">Show the right key in your UI</h2>
-  <p>Read <strong>Get Effective Key For Action</strong> on the local player’s <strong>Keyboard Auto Layout Input Subsystem</strong> to display the key the player actually has to press (<em>“Press Z to move forward”</em> on AZERTY). Refresh your prompts on <strong>On Effective Keyboard Mappings Changed</strong>: it fires after layout changes, context changes and rebinding.</p>
-
-  <h2>Blueprint examples</h2>
-
-  <div class="recipe">
-    <p class="recipe-title">Quick start<span>React to a layout change</span></p>
-    <div class="graph">
-      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">On Keyboard Layout Changed</span></header>
-        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-enum"></i><span>New Layout Family</span></div></div></div>
-      </div>
-      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
-      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Print String</span></header>
-        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-string"></i><span>In String</span><span class="lit">New Layout Family</span></div></div><div class="col out"></div></div>
-      </div>
-    </div>
-    <p class="note">Bind this event on <span class="mono">Get Keyboard Auto Layout Subsystem</span>. Use <strong>On Keyboard Layout Id Changed</strong> to also observe switches between variants of the same family.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><strong>Enable the plugin</strong><span>Enhanced Input comes with it.</span></div></div>
+    <div class="step"><div class="n">2</div><div><strong>Press Play</strong><span>Every mapping context is adapted. Nothing to write.</span></div></div>
   </div>
+  <p class="small">Bindings authored on another layout, such as ZQSD on AZERTY? Set <strong>Base Layout</strong> in <strong>Project Settings &rarr; Plugins &rarr; Keyboard Auto Layout</strong>. If your own keyboard isn’t QWERTY, the editor offers it once.</p>
 
-  <div class="recipe">
-    <p class="recipe-title">Quick start<span>Force a layout from an options menu</span></p>
-    <div class="graph">
-      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">On Selection Changed</span></header>
-        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div></div></div>
-      </div>
-      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
-      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Set Layout Override</span></header>
-        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-object"></i><span>Target</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Family</span><span class="lit">AZERTY</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Save</span><span class="lit">true</span></div></div><div class="col out"></div></div>
-      </div>
-    </div>
-    <p class="note"><span class="mono">Target</span>: <span class="mono">Get Keyboard Auto Layout Subsystem</span>. Pass <span class="mono">Unknown</span> to follow Windows again. <span class="mono">WBP_KeyboardLayoutOption</span> does exactly this.</p>
+  <h2 id="features">Why it just works</h2>
+  <div class="features">
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Zero setup</strong><p>Every context added through Enhanced Input follows the keyboard. No Blueprint, no C++.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>Every layout</strong><p>Uses the exact Windows layout: regional variants, Colemak, Bépo, Turkish F, Russian, Japanese…</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><strong>Live switching</strong><p>Win+Space or Alt+Shift mid-game? Bindings update on the next frame, with no polling.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>Assets untouched</strong><p>Your Input Mapping Contexts are never modified: Enhanced Input gets an adapted copy.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>Players stay in control</strong><p>Rebinding menus show the adapted defaults, and a key the player chose is kept on every layout.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 15V9h3a2 2 0 010 4H8" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>The right key in prompts</strong><p>“Press Z to move forward” on AZERTY, from one Blueprint node.</p></div>
   </div>
+  <p class="small">Mouse, gamepad, Space, arrows and F-keys keep their keys: they sit in the same place on every keyboard.</p>
 
+  <h2 id="recipes">Go further (optional)</h2>
   <div class="recipe">
-    <p class="recipe-title">Quick start<span>Key prompt that follows the layout</span></p>
+    <p class="recipe-title">Recipe<span>Key prompt that follows the layout</span></p>
     <div class="graph">
       <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">On Effective Keyboard Mappings Changed</span></header>
         <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div></div></div>
@@ -266,24 +212,50 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
     </div>
     <p class="note">Bind the event on the owning player’s <span class="mono">Keyboard Auto Layout Input Subsystem</span> (<span class="mono">Get Owning Local Player &rarr; Get Subsystem</span>), then set your text with <span class="mono">Get Key Display Name</span>.</p>
   </div>
+  <div class="recipe">
+    <p class="recipe-title">Recipe<span>Force a layout from an options menu</span></p>
+    <div class="graph">
+      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">On Selection Changed</span></header>
+        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div></div></div>
+      </div>
+      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
+      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Set Layout Override</span></header>
+        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-object"></i><span>Target</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Family</span><span class="lit">AZERTY</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Save</span><span class="lit">true</span></div></div><div class="col out"></div></div>
+      </div>
+    </div>
+    <p class="note"><span class="mono">Target</span>: <span class="mono">Get Keyboard Auto Layout Subsystem</span>. Pass <span class="mono">Unknown</span> to follow Windows again.</p>
+  </div>
+  <div class="recipe">
+    <p class="recipe-title">Recipe<span>React to a layout change</span></p>
+    <div class="graph">
+      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">On Keyboard Layout Changed</span></header>
+        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-enum"></i><span>New Layout Family</span></div></div></div>
+      </div>
+      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
+      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Print String</span></header>
+        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-string"></i><span>In String</span><span class="lit">New Layout Family</span></div></div><div class="col out"></div></div>
+      </div>
+    </div>
+    <p class="note">Bind this event on <span class="mono">Get Keyboard Auto Layout Subsystem</span>.</p>
+  </div>
+  <p class="small"><strong>Keep literal shortcuts</strong>, such as M for the map: add the action to <strong>Excluded Input Actions</strong>, or a whole context to <strong>Excluded Mapping Contexts</strong> (advanced settings).</p>
 
-  <h2>API reference</h2>
-
+  <details class="ref">
+    <summary>API reference</summary>
   <div class="card">
     <header><span class="name">UKeyboardAutoLayoutSubsystem</span><span class="kind">Engine Subsystem</span></header>
     <div class="body">
       <table class="fields">
         <tr><td class="sig event">OnKeyboardLayoutChanged</td><td class="doc">Broadcasts the effective layout family when it changes.</td></tr>
-        <tr><td class="sig event">OnKeyboardLayoutIdChanged</td><td class="doc">Broadcasts whenever the effective layout changes, including between variants of the same family.</td></tr>
-        <tr><td class="sig pure">GetCachedLayoutFamily</td><td class="doc">Pure · the effective family: the override when set, otherwise the detected one.</td></tr>
+        <tr><td class="sig pure">GetLayoutFamily</td><td class="doc">Pure · the effective family: the override when set, otherwise the detected one.</td></tr>
         <tr><td class="sig pure">GetDetectedLayoutFamily</td><td class="doc">Pure · the family detected from Windows, ignoring the override.</td></tr>
-        <tr><td class="sig">SetLayoutOverride</td><td class="doc">Forces a family for players whose keyboard differs from the Windows layout. <span class="mono">Unknown</span> follows Windows again. <span class="mono">Save</span> stores the choice in GameUserSettings.</td></tr>
+        <tr><td class="sig">SetLayoutOverride</td><td class="doc">Forces a family for players whose keyboard differs from the Windows layout. <span class="mono">Unknown</span> follows Windows again. <span class="mono">Save</span> stores the choice in GameUserSettings. Turkish F can only be detected: forcing it is ignored with a warning.</td></tr>
         <tr><td class="sig pure">GetLayoutOverride</td><td class="doc">Pure · the forced family, or <span class="mono">Unknown</span> when following Windows.</td></tr>
-        <tr><td class="sig pure">GetCachedLayoutId</td><td class="doc">Pure, <em>Advanced</em> · the raw Windows layout id (8 hex digits). Empty when an override selects another family.</td></tr>
+        <tr><td class="sig event">OnKeyboardLayoutIdChanged</td><td class="doc"><em>C++ only</em> · broadcasts whenever the effective Windows layout changes, including between variants of the same family.</td></tr>
+        <tr><td class="sig">GetLayoutId</td><td class="doc"><em>C++ only</em> · the raw Windows layout id (8 hex digits). Empty when an override selects another family.</td></tr>
       </table>
     </div>
   </div>
-
   <div class="card">
     <header><span class="name">UKeyboardAutoLayoutInputSubsystem</span><span class="kind">Local Player Subsystem</span></header>
     <div class="body">
@@ -293,12 +265,11 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
       </table>
     </div>
   </div>
-
   <div class="card">
     <header><span class="name">EKeyboardLayoutFamily</span><span class="kind">Enum</span></header>
     <div class="body">
       <table class="fields">
-        <tr><td class="sig">QWERTY</td><td class="doc">US and most Latin layouts. Non-Latin layouts (Cyrillic, Greek…) also behave as QWERTY for letters.</td></tr>
+        <tr><td class="sig">QWERTY</td><td class="doc">US and most Latin layouts. Non-Latin layouts (Russian, Japanese…) keep the Latin letters on the QWERTY keys and are reported as QWERTY. Other rearrangements (Colemak, Bépo…) are reported as QWERTY too; their keys still come from the exact Windows layout.</td></tr>
         <tr><td class="sig">AZERTY</td><td class="doc">France, Belgium, Luxembourg, Monaco.</td></tr>
         <tr><td class="sig">QWERTZ</td><td class="doc">German-speaking layouts, Swiss French, Czech, Slovak, Hungarian.</td></tr>
         <tr><td class="sig">Dvorak</td><td class="doc">US-Dvorak and its one-handed variants.</td></tr>
@@ -307,24 +278,23 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
       </table>
     </div>
   </div>
-
   <div class="card">
     <header><span class="name">UKeyboardAutoLayoutSettings</span><span class="kind">Project Settings &rarr; Plugins &rarr; Keyboard Auto Layout</span></header>
     <div class="body">
       <table class="fields">
         <tr><td class="sig">Base Layout</td><td class="doc">The layout your mapping contexts were authored for: QWERTY (default), AZERTY, QWERTZ or Dvorak.</td></tr>
-        <tr><td class="sig">Auto Apply To Local Players</td><td class="doc">Adapt the keyboard bindings of every context activated through Enhanced Input. On by default.</td></tr>
         <tr><td class="sig">Excluded Mapping Contexts</td><td class="doc"><em>Advanced</em> · contexts that keep their authored keys.</td></tr>
         <tr><td class="sig">Excluded Input Actions</td><td class="doc"><em>Advanced</em> · actions that keep their authored keys in every context.</td></tr>
       </table>
     </div>
   </div>
+  </details>
 
-  <h2 id="notes">Notes</h2>
-  <ul>
-    <li>Layout detection is Windows-only. The plugin is declared for Win64.</li>
-    <li>Works with any rebinding system built on Enhanced Input user settings, and with platform redirects authored in your project (those are left as authored).</li>
-    <li>Dedicated servers skip detection.</li>
+  <h2 id="notes">Good to know</h2>
+  <ul class="small">
+    <li>Windows only (Win64): detection uses the Windows keyboard layout. Dedicated servers skip it.</li>
+    <li>Works with any rebinding system built on Enhanced Input user settings.</li>
+    <li>The one-time Base Layout question lives in an editor-only module: none of it ships in your game.</li>
   </ul>
 
   <footer>&copy; GameFeel Studio</footer>
