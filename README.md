@@ -9,6 +9,9 @@ The home page showcases only the plugins. Public courses live separately at
 `assets/plugins/` contains the original `Resources/Icon128.png` assets from the FirePlay,
 KeyboardAutoLayout and EasyInputRebind plugin repositories. `assets/home.css` styles only the home
 page; each plugin keeps its own documentation page.
+The home page follows the system color scheme and offers a theme switch; an explicit choice is
+saved in local storage. Its theme is applied before the stylesheet to avoid a bright initial frame.
+Contact links use `contact@gamefeelstudio.com`.
 
 MoneyBot remains deployed separately from its own repository and data directory. Its public address is
 `https://moneybot.gamefeelstudio.com/`, routed by the `gamefeel-nas` tunnel to `http://moneybot:4175`
