@@ -1,6 +1,8 @@
 * text=auto eol=lf
 *.png binary
 *.ps1 text eol=crlf
+# Preserve upstream font licenses verbatim, including their original whitespace.
+design/fonts/*-OFL.txt -whitespace
 
 # Not part of the served site.
 .gitattributes export-ignore
