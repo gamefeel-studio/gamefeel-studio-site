@@ -8,11 +8,10 @@ the container's configuration, for reference.
 
 ## Deploy
 
-Commit, then run:
+Push to `main`: the Deploy workflow publishes the commit through the Cloudflare tunnel. Its deploy key can only run
+`nas/receive-release.sh` (installed on the NAS in `/share/Web/gamefeel-studio/bin/`), which unpacks the commit as
+`releases/<commit>` and points `current` at it. nginx picks it up at once.
 
-```powershell
-.\deploy.ps1
-```
+From the local network, `.\deploy.ps1` does the same with your own key.
 
-It uploads the committed site as `releases/<commit>`, points `current` at it and restarts the container
-(sudo asks for the NAS password). To roll back, point `current` at an earlier release and restart the container.
+To roll back, run the workflow again on an earlier commit, or point `current` at an earlier release.

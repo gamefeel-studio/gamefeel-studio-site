@@ -3,7 +3,9 @@
 *.ps1 text eol=crlf
 
 # Not part of the served site.
-deploy.ps1 export-ignore
-nginx/ export-ignore
-README.md export-ignore
 .gitattributes export-ignore
+.github/ export-ignore
+README.md export-ignore
+deploy.ps1 export-ignore
+nas/ export-ignore
+nginx/ export-ignore
