@@ -10,6 +10,9 @@ copyright notice. `sources.json` records the download URLs and font SHA-256 chec
 - Caveat: `Caveat.ttf` (variable) and `Caveat-OFL.txt`.
 - Kalam Light: `KalamLight.ttf` and `KalamLight-OFL.txt`.
 - Patrick Hand: `PatrickHand.ttf` and `PatrickHand-OFL.txt`.
+- Sacramento: `Sacramento.ttf` and `Sacramento-OFL.txt`.
+- Allura: `Allura.ttf` and `Allura-OFL.txt`.
+- Oooh Baby: `OoohBaby.ttf` and `OoohBaby-OFL.txt`.
 
 The OFL permits commercial design use, including logos. Keep the corresponding copyright and
 license file when redistributing a font file. The font license does not apply to a logo graphic

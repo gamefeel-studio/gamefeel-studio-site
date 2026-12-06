@@ -37,6 +37,24 @@
       "fontSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/patrickhand/PatrickHand-Regular.ttf",
       "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/patrickhand/OFL.txt",
       "sha256": "0f173b3e6cb6d1af25babf7f0057c5ac4ee11f9992b0469bb817e967ef4ad0fc"
+    },
+    {
+      "family": "Sacramento",
+      "fontSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/sacramento/Sacramento-Regular.ttf",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/sacramento/OFL.txt",
+      "sha256": "9341fda10adbfeb7efc94302b34507a3e227d7e7f5c432df3f5ac8753ff73d24"
+    },
+    {
+      "family": "Allura",
+      "fontSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/allura/Allura-Regular.ttf",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/allura/OFL.txt",
+      "sha256": "9c142b2e515832c0dfc4ff8b8ea18f40314943bf937b72e2b23c4661bac14cc6"
+    },
+    {
+      "family": "OoohBaby",
+      "fontSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/ooohbaby/OoohBaby-Regular.ttf",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/ooohbaby/OFL.txt",
+      "sha256": "904d1b79093da1ae4b7436ac2190ddf5048e3cb839b2dc0c0516d0f58a1c25ee"
     }
   ]
 }
