@@ -15,7 +15,8 @@ $Commit = (git rev-parse --short HEAD).Trim()
 
 # cmd pipes the tar as bytes; Windows PowerShell would re-encode it as text.
 $Tar = Join-Path $env:TEMP "gamefeel-site-$Commit.tar"
-git archive --format=tar -o $Tar HEAD
+node (Join-Path $PSScriptRoot 'nas\package-release.mjs') $Tar HEAD
+if ($LASTEXITCODE -ne 0) { throw 'Release packaging failed.' }
 cmd /c "ssh -o IdentitiesOnly=yes -i `"$NasKey`" $NasHost `"$Receive $Commit`" < `"$Tar`""
 $Published = $LASTEXITCODE
 Remove-Item $Tar

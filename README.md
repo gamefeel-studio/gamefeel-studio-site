@@ -12,6 +12,9 @@ page; each plugin keeps its own documentation page.
 The home page follows the system color scheme and offers a theme switch; an explicit choice is
 saved in local storage. Its theme is applied before the stylesheet to avoid a bright initial frame.
 Contact links use `contact@gamefeelstudio.com`.
+Both deployment paths run `nas/package-release.mjs`, which gives the CSS and theme script
+content-hashed filenames in the published archive. This prevents a cached stylesheet from an
+earlier release from overriding a newer theme. Source filenames stay stable in the repository.
 
 MoneyBot remains deployed separately from its own repository and data directory. Its public address is
 `https://moneybot.gamefeelstudio.com/`, routed by the `gamefeel-nas` tunnel to `http://moneybot:4175`
@@ -31,6 +34,6 @@ Push to `main`: the Deploy workflow publishes the commit through the Cloudflare 
 `nas/receive-release.sh` (installed on the NAS in `/share/Web/gamefeel-studio/bin/`), which unpacks the commit as
 `releases/<commit>` and points `current` at it. nginx picks it up at once.
 
-From the local network, `.\deploy.ps1` does the same with your own key.
+From the local network, `.\deploy.ps1` does the same with your own key (Git, Node.js, tar and SSH required).
 
 To roll back, run the workflow again on an earlier commit, or point `current` at an earlier release.

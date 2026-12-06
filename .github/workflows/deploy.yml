@@ -44,12 +44,16 @@ jobs:
             ProxyCommand cloudflared access ssh --hostname %h
           EOF
 
-      # git archive leaves out what .gitattributes marks export-ignore (workflow, scripts, nginx config, README).
+      # git archive leaves out export-ignore files; the packager hashes public CSS/JS URLs
+      # so cached assets from an earlier release cannot override the current theme.
+      - name: Package versioned assets
+        run: node nas/package-release.mjs "$RUNNER_TEMP/site.tar"
+
       - name: Publish the release
         env:
           TUNNEL_SERVICE_TOKEN_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           TUNNEL_SERVICE_TOKEN_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
-        run: git archive --format=tar HEAD | ssh nas "$(git rev-parse --short HEAD)"
+        run: ssh nas "$(git rev-parse --short HEAD)" < "$RUNNER_TEMP/site.tar"
 
       - name: Check the live site
         run: curl -fsS -o /dev/null https://gamefeelstudio.com/
