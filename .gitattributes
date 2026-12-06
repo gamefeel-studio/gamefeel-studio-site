@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.ps1 text eol=crlf
+
+# Not part of the served site.
+deploy.ps1 export-ignore
+nginx/ export-ignore
+README.md export-ignore
+.gitattributes export-ignore

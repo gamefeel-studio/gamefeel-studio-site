@@ -165,6 +165,7 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
   </ul>
   <p>The console command <span class="mono">EasyInputRebind.PrepareForRebinding</span> does the same for the contexts given as arguments (<span class="mono">/Game/Input/IMC_Default</span>), or for every context under <span class="mono">/Game</span> without arguments. In game, a context with bindings still unprepared logs a warning naming it.</p>
   <p>Changing a settings <span class="mono">Name</span> later forgets the keys players saved for that command; display names can change at any time.</p>
+  <p>Prepare for Rebinding never renames existing settings, so renaming an input action keeps the old command names. After renaming actions, right-click the contexts &gt; <strong>Regenerate Rebinding Names</strong>: it names every binding’s own settings again from the current action names, as on a fresh context. Names, display names and categories typed on those bindings are replaced and players lose the keys saved for renamed commands, so it asks first; settings on the input actions themselves are kept. Undoable. Console: <span class="mono">EasyInputRebind.RegenerateRebindingNames</span> [context paths].</p>
 
   <h2 id="menu">The rebind menu</h2>
   <p><span class="mono">/EasyInputRebind/Widgets/WBP_RebindMenu</span> is a complete controls screen. Open it from your own pause flow:</p>
@@ -183,40 +184,13 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
   </table>
 
   <h2 id="customize">Restyle or build your own</h2>
-  <p>Duplicate <span class="mono">WBP_RebindMenu</span>, <span class="mono">WBP_RebindRow</span> and <span class="mono">WBP_RebindConflictDialog</span> into your project to restyle them. The row and the dialog get their behavior from C++ base classes; your layout only needs widgets with the expected names.</p>
-
-  <div class="card">
-    <header><span class="name">UEasyInputRebindRowWidget</span><span class="kind">User Widget base class</span></header>
-    <div class="body">
-      <table class="fields">
-        <tr><td class="sig">ActionLabel</td><td class="doc">Bound widget · <span class="mono">Text Block</span> showing the command name.</td></tr>
-        <tr><td class="sig">PrimaryKey / SecondaryKey</td><td class="doc">Bound widgets · <span class="mono">Input Key Selector</span> for the two keyboard and mouse columns.</td></tr>
-        <tr><td class="sig">GamepadKey</td><td class="doc">Optional bound widget · <span class="mono">Input Key Selector</span> for the gamepad column. Leave it out for a keyboard-only menu.</td></tr>
-        <tr><td class="sig">GamepadKeyLabel</td><td class="doc">Optional bound widget · <span class="mono">Text Block</span> drawn over <span class="mono">GamepadKey</span> (hit-test invisible). When present, it shows the short button name and the selector’s own text is hidden.</td></tr>
-        <tr><td class="sig">ClearPrimary / ClearSecondary / ClearGamepad / ResetRow</td><td class="doc">Optional bound widgets · <span class="mono">Button</span> to clear a column or reset the command to its defaults.</td></tr>
-        <tr><td class="sig">InitializeRow</td><td class="doc">Shows the command <span class="mono">Mapping Name</span> (from <span class="mono">Get Rebind Menu Mappings</span>).</td></tr>
-        <tr><td class="sig">RefreshRow</td><td class="doc">Reads the current keys again. Rows refresh themselves when the mappings change.</td></tr>
-        <tr><td class="sig pure">GetMappingName</td><td class="doc">Pure · the command shown by this row.</td></tr>
-        <tr><td class="sig">ConflictDialogClass</td><td class="doc">Dialog shown when the new key is already used. Without one, such a key is refused.</td></tr>
-        <tr><td class="sig">ConflictDialogZOrder</td><td class="doc">Z order of the dialog in the viewport. 100 by default.</td></tr>
-        <tr><td class="sig">bSaveOnChange</td><td class="doc">Save the player’s settings after each change. On by default.</td></tr>
-        <tr><td class="sig event">OnRebindFailed</td><td class="doc">Called with a readable reason when a change is refused or fails. The row also shows it as its tooltip.</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <div class="card">
-    <header><span class="name">UEasyInputRebindConflictDialog</span><span class="kind">User Widget base class</span></header>
-    <div class="body">
-      <table class="fields">
-        <tr><td class="sig">ConflictMessage</td><td class="doc">Bound widget · <span class="mono">Text Block</span> listing the commands that use the key.</td></tr>
-        <tr><td class="sig">Replace / Keep / Cancel</td><td class="doc">Bound widgets · <span class="mono">Button</span> for each choice. Replace is disabled when a conflicting command cannot be changed. <span class="mono">Escape</span>, gamepad <span class="mono">Start</span> or <span class="mono">B</span> cancels.</td></tr>
-        <tr><td class="sig">Choose</td><td class="doc">Closes the dialog and reports a choice, for custom buttons. <span class="mono">Reject</span> means cancelled.</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <p>For a fully custom UI, use the subsystem directly: list the commands with <strong>Get Rebind Menu Mappings</strong>, show each one with <strong>Get Binding Display Name</strong> and <strong>Get Key For Binding</strong>, then apply the player’s choice with <strong>Check Binding Conflicts</strong> and <strong>Rebind With Conflict Policy</strong>.</p>
+  <p>The three widgets are plain Widget Blueprints with no C++ parent: open them, restyle them, or duplicate them into your project and change anything, layout and logic included. All the rebinding logic lives in the subsystem; widgets call its functions and react to its events.</p>
+  <ul>
+    <li><span class="mono">WBP_RebindRow</span> shows one command. <span class="mono">Setup</span> gives it the command; on Construct it binds <span class="mono">On Bindings Changed</span>, <span class="mono">On Rebind Refused</span> and <span class="mono">On Conflict Resolved</span> to refresh itself, and unbinds them on Destruct. Its key selectors call <span class="mono">Request Rebind</span>; its buttons call <span class="mono">Clear Key</span> and <span class="mono">Reset Command</span>.</li>
+    <li><span class="mono">WBP_RebindConflictDialog</span> shows a conflict. <span class="mono">Show</span> fills it from the request; each button calls <span class="mono">Resolve Conflict</span> with its choice. <span class="mono">Escape</span> or gamepad <span class="mono">B</span> cancels. It closes itself on <span class="mono">On Conflict Resolved</span>.</li>
+    <li><span class="mono">WBP_RebindMenu</span> creates one row per command from <span class="mono">Get Commands</span>, opens the dialog on <span class="mono">On Conflict</span> and shows the reason of <span class="mono">On Rebind Refused</span> in its status line. Closing it cancels an unanswered conflict.</li>
+  </ul>
+  <p>The key selectors allow gamepad keys and use <span class="mono">Escape</span> and gamepad <span class="mono">Start</span> as escape keys, so those two can never be bound. Gamepad <span class="mono">X</span> on a focused selector selects an empty key, which the row turns into <span class="mono">Clear Key</span>.</p>
 
   <h2>Blueprint examples</h2>
 
@@ -239,17 +213,31 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
   </div>
 
   <div class="recipe">
-    <p class="recipe-title">Custom UI<span>Rebind with the player’s conflict choice</span></p>
+    <p class="recipe-title">Custom UI<span>Ask for a key, answer conflicts</span></p>
     <div class="graph">
-      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Check Binding Conflicts</span></header>
-        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-name"></i><span>Mapping Name</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Slot</span><span class="lit">Primary</span></div><div class="bp-pin"><i class="pi k-struct"></i><span>Key</span></div></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-text"></i><span>Message</span></div><div class="bp-pin"><i class="pi k-bool"></i><span>Can Replace</span></div><div class="bp-pin"><i class="pi k-bool"></i><span>Return Value</span></div></div></div>
-      </div>
-      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
-      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Rebind With Conflict Policy</span></header>
-        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-name"></i><span>Mapping Name</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Slot</span><span class="lit">Primary</span></div><div class="bp-pin"><i class="pi k-struct"></i><span>Key</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Policy</span><span class="lit">Replace</span></div></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-text"></i><span>Error</span></div><div class="bp-pin"><i class="pi k-bool"></i><span>Return Value</span></div></div></div>
+      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Request Rebind</span></header>
+        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-object"></i><span>Target</span><span class="lit">Easy Input Rebind Subsystem</span></div><div class="bp-pin"><i class="pi k-name"></i><span>Command</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Slot</span><span class="lit">Primary</span></div><div class="bp-pin"><i class="pi k-struct"></i><span>Key</span></div></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Return Value</span></div></div></div>
       </div>
     </div>
-    <p class="note">When <span class="mono">Check Binding Conflicts</span> returns true, show <span class="mono">Message</span> and let the player pick a policy; offer <span class="mono">Replace</span> only when <span class="mono">Can Replace</span> is true. A false return with a non-empty message means the key is refused.</p>
+    <div class="graph">
+      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">On Conflict</span></header>
+        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-struct"></i><span>Request</span></div></div></div>
+      </div>
+      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
+      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Show your dialog</span></header>
+        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-text"></i><span>Message</span></div><div class="bp-pin"><i class="pi k-bool"></i><span>Can Replace</span></div></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div></div></div>
+      </div>
+    </div>
+    <div class="graph">
+      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">Your Replace button</span></header>
+        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span>Clicked</span></div></div></div>
+      </div>
+      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
+      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Resolve Conflict</span></header>
+        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-object"></i><span>Target</span><span class="lit">Easy Input Rebind Subsystem</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Choice</span><span class="lit">Replace</span></div></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-bool"></i><span>Return Value</span></div></div></div>
+      </div>
+    </div>
+    <p class="note">A free key is applied at once and fires <span class="mono">On Key Changed</span>. A used key fires <span class="mono">On Conflict</span> and waits: answer with <span class="mono">Resolve Conflict</span> (<span class="mono">Replace</span> only when <span class="mono">Can Replace</span> is true). A key that cannot go in the column fires <span class="mono">On Rebind Refused</span> with a reason. Get the subsystem with <span class="mono">Get EasyInputRebindSubsystem</span> from any widget.</p>
   </div>
 
   <h2>API reference</h2>
@@ -258,20 +246,27 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
     <header><span class="name">UEasyInputRebindSubsystem</span><span class="kind">Local Player Subsystem</span></header>
     <div class="body">
       <table class="fields">
-        <tr><td class="sig">GetRebindMenuMappings</td><td class="doc">One mapping per command for a menu: active contexts by priority, then, with <span class="mono">Include Inactive</span>, the other registered contexts. <span class="mono">Include Read Only</span> adds analog axis commands.</td></tr>
-        <tr><td class="sig">GetActivePlayerMappableMappings</td><td class="doc">Every player-mappable mapping of the active contexts, one entry per key.</td></tr>
-        <tr><td class="sig pure">GetBindingDisplayName</td><td class="doc">Pure · the name to show for a command. Commands generated at runtime by <em>Auto Prepare Player Mappings</em> from one action split by direction also show their default key, such as <span class="mono">Move / W</span>.</td></tr>
-        <tr><td class="sig pure">GetKeyForBinding</td><td class="doc">Pure · the current key of a command column (<span class="mono">Primary</span>, <span class="mono">Secondary</span> or <span class="mono">Gamepad</span>), or an invalid key.</td></tr>
-        <tr><td class="sig pure">CanEditBinding</td><td class="doc">Pure · true when the player can rebind the command: it has keys and none of them is an analog axis.</td></tr>
+        <tr><td class="sig">RequestRebind</td><td class="doc">Asks to give a key to a command column. Returns <span class="mono">Changed</span> (applied, <span class="mono">On Key Changed</span>), <span class="mono">Unchanged</span> (no key, or already this key), <span class="mono">Conflict</span> (used by other commands, <span class="mono">On Conflict</span>, waits for <span class="mono">Resolve Conflict</span>) or <span class="mono">Refused</span> (<span class="mono">On Rebind Refused</span>). A new request cancels an unanswered one.</td></tr>
+        <tr><td class="sig">ResolveConflict</td><td class="doc">Answers the pending conflict with <span class="mono">Cancel</span>, <span class="mono">Keep Both</span> or <span class="mono">Replace</span>. Fires <span class="mono">On Conflict Resolved</span>, then <span class="mono">On Key Changed</span> for every column changed. False when nothing is pending or the change failed.</td></tr>
+        <tr><td class="sig pure">GetPendingConflict</td><td class="doc">Pure · the conflict waiting for an answer, if any.</td></tr>
+        <tr><td class="sig">ClearKey</td><td class="doc">Removes the key of one column.</td></tr>
+        <tr><td class="sig">ResetKey / ResetCommand / ResetAll</td><td class="doc">Restores one column, every key of a command (keyboard, mouse and gamepad), or every command, to the defaults.</td></tr>
+        <tr><td class="sig pure">GetCommands</td><td class="doc">Pure · the commands to list: active contexts by priority, then, with <span class="mono">Include Inactive</span>, the other registered contexts. <span class="mono">Include Read Only</span> adds analog axis commands.</td></tr>
+        <tr><td class="sig pure">GetKey</td><td class="doc">Pure · the current key of a command column (<span class="mono">Primary</span>, <span class="mono">Secondary</span> or <span class="mono">Gamepad</span>), or an invalid key.</td></tr>
+        <tr><td class="sig pure">GetCommandDisplayName / GetCommandCategory</td><td class="doc">Pure · the name and category to show, from the command’s Player Mappable Key Settings. Commands generated at runtime by <em>Auto Prepare Player Mappings</em> from one action split by direction also show their default key, such as <span class="mono">Move / W</span>.</td></tr>
+        <tr><td class="sig pure">CanEditCommand</td><td class="doc">Pure · true when the player can rebind the command: it has keys and none of them is an analog axis.</td></tr>
+        <tr><td class="sig pure">IsCommandCustomized</td><td class="doc">Pure · true when the player changed at least one key of the command.</td></tr>
+        <tr><td class="sig pure">GetConflicts</td><td class="doc">Pure · the commands already using a key, without changing anything.</td></tr>
         <tr><td class="sig pure">IsKeyAllowedInSlot</td><td class="doc">Pure · true when a key fits a column: keyboard keys and mouse buttons for Primary and Secondary, gamepad buttons for Gamepad.</td></tr>
-        <tr><td class="sig">CheckBindingConflicts</td><td class="doc">True when the key is already used, with a readable <span class="mono">Message</span>; <span class="mono">Can Replace</span> tells whether every conflict can be replaced. False with an empty message when the key is free, or with the reason when it is refused.</td></tr>
-        <tr><td class="sig">GetBindingConflicts</td><td class="doc">The conflicts for a key as data (<span class="mono">FEasyInputRebindConflict</span>), for a custom dialog.</td></tr>
-        <tr><td class="sig">RebindWithConflictPolicy</td><td class="doc">Assigns a key and applies a policy to the conflicts. Reports failure in <span class="mono">Error</span>. <span class="mono">Save</span> (default on) saves the player’s settings.</td></tr>
-        <tr><td class="sig">RebindMappingKey</td><td class="doc">Assigns a key, sharing it with any other command.</td></tr>
-        <tr><td class="sig">ClearMappingKey</td><td class="doc">Clears one column of a command.</td></tr>
-        <tr><td class="sig">ResetMappingKey / ResetMappingKeys</td><td class="doc">Restores one column, or every key of a command (keyboard, mouse and gamepad), to its default.</td></tr>
+        <tr><td class="sig pure">GetKeyDisplayName</td><td class="doc">Pure · a key’s name to show; <span class="mono">Short</span> drops the “Gamepad” prefix (<em>Face Button Bottom</em>).</td></tr>
         <tr><td class="sig pure">GetRebindUserSettings</td><td class="doc">Pure · the player’s Enhanced Input user settings, to save or read profiles yourself.</td></tr>
-        <tr><td class="sig event">OnEffectiveKeyboardMappingsChanged</td><td class="doc">Fires after Enhanced Input rebuilds the player’s mappings: rebinding, context change, or another system changing keys.</td></tr>
+        <tr><td class="sig">bSaveOnChange</td><td class="doc">Save the player’s settings after each change. On by default.</td></tr>
+        <tr><td class="sig event">OnKeyChanged</td><td class="doc">Command, Slot, New Key · a column has a new key: rebound, cleared, reset, or cleared by a <span class="mono">Replace</span>. New Key is invalid when cleared.</td></tr>
+        <tr><td class="sig event">OnConflict</td><td class="doc">Request · the key is used by other commands. <span class="mono">Request</span> holds the command, column, key, the conflicts, a ready-made <span class="mono">Message</span> and <span class="mono">Can Replace</span>.</td></tr>
+        <tr><td class="sig event">OnConflictResolved</td><td class="doc">Request, Choice · the pending conflict was answered, or cancelled by a new request.</td></tr>
+        <tr><td class="sig event">OnRebindRefused</td><td class="doc">Command, Slot, Key, Reason · a change was refused or failed, with a readable reason.</td></tr>
+        <tr><td class="sig event">OnCommandReset</td><td class="doc">Command · a command was reset to its defaults; None after <span class="mono">Reset All</span>.</td></tr>
+        <tr><td class="sig event">OnBindingsChanged</td><td class="doc">Any change of the player’s bindings, including context changes and other systems: refresh a whole menu here.</td></tr>
       </table>
     </div>
   </div>
@@ -291,9 +286,21 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
     <header><span class="name">EEasyInputRebindConflictPolicy</span><span class="kind">Enum</span></header>
     <div class="body">
       <table class="fields">
-        <tr><td class="sig">Reject</td><td class="doc">Refuse the key when it is already used. From the dialog: cancelled.</td></tr>
+        <tr><td class="sig">Cancel</td><td class="doc">Change nothing.</td></tr>
         <tr><td class="sig">KeepBoth</td><td class="doc">Assign the key and keep it on the other commands too.</td></tr>
         <tr><td class="sig">Replace</td><td class="doc">Assign the key and clear it from the other commands. Fails when one of them cannot be changed.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <header><span class="name">FEasyInputRebindRequest</span><span class="kind">Struct</span></header>
+    <div class="body">
+      <table class="fields">
+        <tr><td class="sig">Command / Slot / Key</td><td class="doc">The change that was asked.</td></tr>
+        <tr><td class="sig">Conflicts</td><td class="doc">The commands already using the key (<span class="mono">FEasyInputRebindConflict</span>).</td></tr>
+        <tr><td class="sig">Message</td><td class="doc">Ready-made text for a dialog: the key, the commands using it and the choices.</td></tr>
+        <tr><td class="sig">bCanReplace</td><td class="doc">False when a conflicting binding cannot be changed: only Keep Both or Cancel are possible.</td></tr>
       </table>
     </div>
   </div>
@@ -302,10 +309,10 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
     <header><span class="name">FEasyInputRebindConflict</span><span class="kind">Struct</span></header>
     <div class="body">
       <table class="fields">
-        <tr><td class="sig">MappingName</td><td class="doc">The command that already uses the key.</td></tr>
-        <tr><td class="sig">Slot</td><td class="doc">The column that holds it (<span class="mono">EEasyInputRebindSlot</span>).</td></tr>
+        <tr><td class="sig">Command</td><td class="doc">The command that already uses the key; None for a binding that is not player-mappable.</td></tr>
+        <tr><td class="sig">Slot</td><td class="doc">The column that holds it.</td></tr>
         <tr><td class="sig">DisplayName</td><td class="doc">The name to show for that command.</td></tr>
-        <tr><td class="sig">bCanReplace</td><td class="doc">False for commands that are not player-mappable: they can share the key but are never cleared.</td></tr>
+        <tr><td class="sig">bCanReplace</td><td class="doc">False for bindings that are not player-mappable: they can share the key but are never cleared.</td></tr>
       </table>
     </div>
   </div>
