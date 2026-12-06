@@ -2,9 +2,11 @@
 
 Source of the GameFeel Studio website: the home page and one documentation page per plugin.
 
-The site is served by nginx in the `gamefeel-studio` Docker container on the NAS, from
-`/share/Web/gamefeel-studio/current`, a link to one folder of `releases/`. `nginx/default.conf` is a copy of
-the container's configuration, for reference.
+The site is served by nginx in the `gamefeel-studio` container on the NAS, from
+`/share/Web/gamefeel-studio/current`, a link to one folder of `releases/`. `nas/docker-compose.yml` is the GameFeel
+stack (this site, the courses and their own Cloudflare tunnel `gamefeel-nas`), installed in
+`/share/CACHEDEV1_DATA/gamefeel` and started with `sudo sh setup.sh` there. `nginx/default.conf` is a copy of the
+site's nginx configuration, for reference.
 
 ## Deploy
 

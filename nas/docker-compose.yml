@@ -1,0 +1,66 @@
+# GameFeel Studio sites on the NAS, separate from Achievers: own compose project, own Cloudflare tunnel (gamefeel-nas).
+# Installed in /share/CACHEDEV1_DATA/gamefeel with a .env holding TUNNEL_TOKEN (written by setup.sh, never committed).
+# Routes are set in Cloudflare (tunnel gamefeel-nas > Published application routes), by container name.
+name: gamefeel
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+services:
+  # gamefeelstudio.com. The whole folder is mounted, so nginx follows `current` to each new release
+  # without a restart (mounting `current` itself pinned the release present at startup).
+  gamefeel-studio:
+    image: nginx:alpine
+    container_name: gamefeel-studio
+    restart: unless-stopped
+    mem_limit: 64m
+    logging: *logging
+    volumes:
+      - /share/Web/gamefeel-studio:/srv/site:ro
+      - /share/Web/gamefeel-studio/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+  # cours.gamefeelstudio.com (visitor editions).
+  gamefeel-courses:
+    image: nginx:alpine
+    container_name: gamefeel-courses
+    restart: unless-stopped
+    mem_limit: 64m
+    logging: *logging
+    volumes:
+      - /share/Web/gamefeel-courses:/usr/share/nginx/html:ro
+
+  # admin-cours.gamefeelstudio.com: instructor editions, behind Cloudflare Access only.
+  gamefeel-course-admin:
+    image: nginx:alpine
+    container_name: gamefeel-course-admin
+    restart: unless-stopped
+    mem_limit: 64m
+    logging: *logging
+    volumes:
+      - /share/CACHEDEV1_DATA/gamefeel-course-admin/html:/usr/share/nginx/html:ro
+      - /share/CACHEDEV1_DATA/gamefeel-course-admin/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+  tunnel:
+    # Pinned like Achievers' tunnel: raise it by hand.
+    image: cloudflare/cloudflared:2026.10.7
+    restart: unless-stopped
+    mem_limit: 96m
+    logging: *logging
+    depends_on:
+      - gamefeel-studio
+      - gamefeel-courses
+      - gamefeel-course-admin
+    # HTTP/2 rather than QUIC: QUIC connections dropped behind the router (see Achievers).
+    command: tunnel --no-autoupdate --protocol http2 run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set in .env by setup.sh}
+
+# Container Station could not create a new bridge network (its NAT rule failed, 2026-12-06), so the stack joins
+# the existing one. Each tunnel only routes to the containers named in its own Cloudflare account.
+networks:
+  default:
+    name: project-achievers_default
+    external: true

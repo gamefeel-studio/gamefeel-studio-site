@@ -1,6 +1,6 @@
 # Publishes every push to main on gamefeelstudio.com, through the Cloudflare tunnel to the NAS.
 # Secrets: NAS_SSH_KEY (deploy key, restricted on the NAS to receive-release.sh),
-# CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET (Cloudflare Access service token for ssh.achievers.games).
+# CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET (Cloudflare Access service token for ssh.gamefeelstudio.com).
 name: Deploy
 
 on:
@@ -34,10 +34,10 @@ jobs:
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$NAS_SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
-          echo 'ssh.achievers.games ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIICrK87c9jUk5fcpD4negXy9YjrQZ1Ed5fSTD7ttGu/H' > ~/.ssh/known_hosts
+          echo 'ssh.gamefeelstudio.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIICrK87c9jUk5fcpD4negXy9YjrQZ1Ed5fSTD7ttGu/H' > ~/.ssh/known_hosts
           cat > ~/.ssh/config <<'EOF'
           Host nas
-            HostName ssh.achievers.games
+            HostName ssh.gamefeelstudio.com
             User BasicRem
             IdentityFile ~/.ssh/deploy_key
             IdentitiesOnly yes
