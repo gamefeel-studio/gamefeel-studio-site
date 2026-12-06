@@ -1,79 +1,90 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GameFeel Studio</title>
-<meta name="description" content="GameFeel Studio makes Unreal Engine plugins. FirePlay brings Firebase and Google Play services to Blueprint. Keyboard Auto Layout adapts Enhanced Input keyboard bindings to the player's keyboard layout. Easy Input Rebind adds in-game keyboard, mouse and gamepad rebinding.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap">
-<style>
-/* Same palette and type as the FirePlay reference (Tools/DocGen/template.html). */
-:root {
-  --bg: #eef0f3; --surface: #ffffff; --ink: #18202c; --ink-2: #4a5566; --ink-3: #6f7a8b; --line: #d9dde4;
-  --accent: #d9761a; --accent-ink: #9a4f0b; --grid: rgba(24, 32, 44, 0.045); --hd: #3a6ea8;
-  --f-display: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
-  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #15181d; --surface: #1d2128; --ink: #e6e9ee; --ink-2: #aab3c0; --ink-3: #828c9b; --line: #313844;
-    --accent: #f0913a; --accent-ink: #f6b072; --grid: rgba(255, 255, 255, 0.035); --hd: #3d74b3; color-scheme: dark; }
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0; min-height: 100vh; color: var(--ink); font: 16px/1.6 var(--f-body);
-  background: var(--bg);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-main { max-width: 760px; margin: 0 auto; padding: 72px 16px 48px; }
-h1 { font: 700 44px/1.05 var(--f-display); margin: 0 0 8px; letter-spacing: 0.01em; }
-.lede { color: var(--ink-2); margin: 0 0 48px; font-size: 18px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 18px; }
-.card header { background: var(--hd); color: #fff; padding: 10px 18px; font: 600 22px/1.2 var(--f-display); }
-.card .body { padding: 18px; }
-.card p { margin: 0 0 16px; color: var(--ink-2); }
-.facts { font: 13px/1.5 var(--f-mono); color: var(--ink-3); margin: 0 0 18px; }
-a.button { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 6px; font-weight: 500; }
-a.button:hover { background: var(--accent-ink); }
-footer { margin-top: 48px; color: var(--ink-3); font-size: 13px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>GameFeel Studio — Less setup. More game.</title>
+  <meta name="description" content="Unreal Engine plugins that get out of your way. Connect your game with FirePlay, adapt to every keyboard with Keyboard Auto Layout, and give players control with Easy Input Rebind.">
+  <link rel="canonical" href="https://gamefeelstudio.com/">
+  <meta property="og:title" content="GameFeel Studio — Less setup. More game.">
+  <meta property="og:description" content="Practical Unreal Engine plugins for connected games and better controls.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gamefeelstudio.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@500;600;650;700;750;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
-<main>
-  <h1>GameFeel Studio</h1>
-  <p class="lede">Plugins for Unreal Engine.</p>
-
-  <section class="card">
-    <header>FirePlay</header>
-    <div class="body">
-      <p>Firebase &amp; Google Play Suite for Blueprint: sign-in, cloud saves, live data, analytics, ads, purchases and leaderboards in one plugin.</p>
-      <p class="facts">Unreal Engine 5.8 · 17 modules · 437 Blueprint nodes</p>
-      <a class="button" href="fireplay/">Node reference</a>
-    </div>
-  </section>
-
-  <section class="card">
-    <header>Keyboard Auto Layout</header>
-    <div class="body">
-      <p>Enhanced Input keyboard bindings follow every player’s keyboard by physical key position: WASD authored on QWERTY becomes ZQSD on AZERTY and stays WASD on Russian or Japanese keyboards. Install it and play: no setup, no change to your assets.</p>
-      <p class="facts">Unreal Engine 5.8 · Windows (Win64) · Enhanced Input</p>
-      <a class="button" href="keyboardautolayout/">Documentation</a>
-    </div>
-  </section>
-
-  <section class="card">
-    <header>Easy Input Rebind</header>
-    <div class="body">
-      <p>In-game keyboard, mouse and gamepad rebinding for Enhanced Input: a ready-made controls menu, conflict handling, reset and saved player settings. One right-click prepares your mapping contexts.</p>
-      <p class="facts">Unreal Engine 5.8 · Enhanced Input user settings · Blueprint and C++</p>
-      <a class="button" href="easyinputrebind/">Documentation</a>
-    </div>
-  </section>
-
-  <footer>© GameFeel Studio · Not affiliated with Google. Firebase, Google Play and AdMob are trademarks of Google LLC.</footer>
-</main>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="GameFeel Studio home"><span class="brand-name">GameFeel<span class="brand-dot" aria-hidden="true">.</span></span><span class="brand-studio">Studio</span></a>
+      <nav aria-label="Main navigation"><a href="#plugins">Our plugins</a><a class="contact-link" href="mailto:gamefeelstudio@gmail.com">Get in touch <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Independent tools. Unreal possibilities.</p>
+          <h1 id="hero-title">Less setup.<br>More game<span class="hero-period">.</span></h1>
+          <p class="hero-description">Connect your game. Make controls feel right.<br>Get back to building what makes it yours.</p>
+          <a class="button button-primary" href="#plugins">Find your next plugin <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-outer"></div><div class="art-orbit orbit-inner"></div>
+          <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
+          <div class="art-label label-one">MADE TO PLAY WELL TOGETHER</div>
+          <div class="plugin-tile tile-fireplay"><img src="assets/plugins/fireplay.png" width="128" height="128" alt=""></div>
+          <div class="plugin-tile tile-layout"><img src="assets/plugins/keyboard-auto-layout.png" width="128" height="128" alt=""></div>
+          <div class="plugin-tile tile-rebind"><img src="assets/plugins/easy-input-rebind.png" width="128" height="128" alt=""></div>
+          <div class="art-note note-fireplay">Connect.</div><div class="art-note note-layout">Adapt.</div><div class="art-note note-rebind">Make it yours.</div>
+          <div class="art-label label-two">LESS FRICTION, MORE FLOW.</div>
+        </div>
+      </section>
+      <section class="plugins-section" id="plugins" aria-labelledby="plugins-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">The toolkit</p><h2 id="plugins-title">Small tools. Big difference.</h2></div>
+          <p class="engine-label"><span class="engine-symbol" aria-hidden="true">U</span> Built for Unreal Engine 5.8</p>
+        </div>
+        <div class="plugin-grid">
+          <article class="plugin-card card-fireplay" aria-labelledby="fireplay-title">
+            <div class="card-top"><img class="plugin-icon" src="assets/plugins/fireplay.png" width="128" height="128" alt=""><span class="category">Online services</span></div>
+            <h3 id="fireplay-title">FirePlay</h3>
+            <p class="card-promise">Your game,<br>connected.</p>
+            <p class="card-description">Sign-in, cloud saves and Google Play services. All from Blueprint.</p>
+            <ul class="feature-tags" aria-label="FirePlay highlights"><li>Firebase</li><li>Google Play</li></ul>
+            <a class="card-link" href="fireplay/">Explore FirePlay <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="plugin-card card-layout" aria-labelledby="layout-title">
+            <div class="card-top"><img class="plugin-icon" src="assets/plugins/keyboard-auto-layout.png" width="128" height="128" alt=""><span class="category">Keyboard layouts</span></div>
+            <h3 id="layout-title">Keyboard Auto Layout</h3>
+            <p class="card-promise">Every keyboard.<br>Same feel.</p>
+            <p class="card-description">WASD or ZQSD? Keep your controls in the right place, automatically.</p>
+            <ul class="feature-tags" aria-label="Keyboard Auto Layout highlights"><li>Enhanced Input</li><li>Windows</li></ul>
+            <a class="card-link" href="keyboardautolayout/">Explore Auto Layout <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="plugin-card card-rebind" aria-labelledby="rebind-title">
+            <div class="card-top"><img class="plugin-icon" src="assets/plugins/easy-input-rebind.png" width="128" height="128" alt=""><span class="category">Player controls</span></div>
+            <h3 id="rebind-title">Easy Input Rebind</h3>
+            <p class="card-promise">Their controls.<br>Their rules.</p>
+            <p class="card-description">Give players a ready-to-use rebinding menu for keyboard, mouse and gamepad.</p>
+            <ul class="feature-tags" aria-label="Easy Input Rebind highlights"><li>Enhanced Input</li><li>Saved settings</li></ul>
+            <a class="card-link" href="easyinputrebind/">Explore Input Rebind <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+      <section class="studio-note" aria-labelledby="studio-title">
+        <div class="note-mark" aria-hidden="true">↳</div>
+        <div><h2 id="studio-title">Built for the way you build.</h2><p>Blueprint-friendly tools. Clear documentation. Fewer things between your idea and your game.</p></div>
+        <a href="mailto:gamefeelstudio@gmail.com">Talk to the developer <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span class="footer-brand">GameFeel Studio<span aria-hidden="true">.</span></span>
+      <p>Independent plugins for Unreal Engine.</p><a href="mailto:gamefeelstudio@gmail.com">gamefeelstudio@gmail.com</a>
+      <small>© GameFeel Studio. Not affiliated with Epic Games or Google. All trademarks belong to their respective owners.</small>
+    </footer>
+  </div>
 </body>
 </html>

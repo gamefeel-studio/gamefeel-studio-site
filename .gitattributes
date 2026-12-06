@@ -9,3 +9,4 @@ README.md export-ignore
 deploy.ps1 export-ignore
 nas/ export-ignore
 nginx/ export-ignore
+design/ export-ignore

@@ -2,6 +2,20 @@
 
 Source of the GameFeel Studio website: the home page and one documentation page per plugin.
 
+The home page showcases only the plugins. Public courses live separately at
+`https://cours.gamefeelstudio.com/`; instructor editions remain protected by Cloudflare Access at
+`https://admin-cours.gamefeelstudio.com/`. Both services are part of the GameFeel NAS stack.
+
+`assets/plugins/` contains the original `Resources/Icon128.png` assets from the FirePlay,
+KeyboardAutoLayout and EasyInputRebind plugin repositories. `assets/home.css` styles only the home
+page; each plugin keeps its own documentation page.
+
+MoneyBot remains deployed separately from its own repository and data directory. Its public address is
+`https://moneybot.gamefeelstudio.com/`, routed by the `gamefeel-nas` tunnel to `http://moneybot:4175`
+on the shared Docker network. Its Cloudflare Access application and restricted policy are active;
+the NAS is configured with `MONEYBOT_PUBLIC_ORIGIN=https://moneybot.gamefeelstudio.com`.
+MoneyBot must not be copied into this public static site or started as a second instance.
+
 The site is served by nginx in the `gamefeel-studio` container on the NAS, from
 `/share/Web/gamefeel-studio/current`, a link to one folder of `releases/`. `nas/docker-compose.yml` is the GameFeel
 stack (this site, the courses and their own Cloudflare tunnel `gamefeel-nas`), installed in
