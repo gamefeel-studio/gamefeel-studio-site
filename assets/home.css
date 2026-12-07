@@ -45,7 +45,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .hero .eyebrow { display: flex; align-items: center; gap: 9px; }
 .status-dot { width: 6px; height: 6px; flex-shrink: 0; background: var(--accent); border-radius: 50%; }
 h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-spacing: -5px; }
-.hero-period { color: var(--accent); }
+.hero-period { width: .27em; height: auto; margin-inline-start: .045em; }
 .hero-description { margin: 26px 0 27px; color: var(--muted); font-size: 17px; line-height: 1.7; letter-spacing: -.2px; }
 .button { display: inline-flex; align-items: center; gap: 37px; min-height: 48px; padding: 13px 20px; border-radius: 6px; font-size: 13px; font-weight: 650; }
 .button-primary { background: var(--button); color: var(--button-ink); transition: background .18s ease, transform .18s ease; }

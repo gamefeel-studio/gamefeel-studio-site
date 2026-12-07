@@ -17,7 +17,7 @@
   const centered = `translate(${x}px, ${y}px) scale(${scale})`;
   const events = new AbortController();
   const listener = { signal: events.signal };
-  const delay = 1780;
+  const delay = 2580;
   document.body.classList.add('intro-playing');
 
   const flight = logo.animate([{ transform: centered }, { transform: 'none' }], {
