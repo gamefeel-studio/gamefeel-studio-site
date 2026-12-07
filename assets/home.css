@@ -47,7 +47,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-spacing: -5px; }
 .hero-period { width: .27em; height: auto; margin-inline-start: .045em; overflow: visible; }
 .wordmark .brand-logo { overflow: visible; }
-.logo-stamp, .static-pixel { display: none; }
+.static-pixel { display: none; }
 .hero-description { margin: 26px 0 27px; color: var(--muted); font-size: 17px; line-height: 1.7; letter-spacing: -.2px; }
 .button { display: inline-flex; align-items: center; gap: 37px; min-height: 48px; padding: 13px 20px; border-radius: 6px; font-size: 13px; font-weight: 650; }
 .button-primary { background: var(--button); color: var(--button-ink); transition: background .18s ease, transform .18s ease; }
@@ -81,22 +81,11 @@ h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-s
   .intro-playing .brand-logo { transform-origin: 0 0; }
   .intro-playing .intro-backdrop { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; background: var(--paper); }
   .intro-playing .ink-stroke { stroke-dasharray: 1 1; animation: write-ink var(--ink-duration) var(--ink-delay) linear both; }
-  .intro-playing .wordmark .settled-pixel { animation: intro-pixel-in .13s 1.91s linear both; }
-  .intro-playing .logo-stamp {
-    display: inline;
+  .intro-playing .wordmark .settled-pixel {
     transform-box: fill-box;
     transform-origin: center;
-    animation: stamp-logo .24s 1.53s both, intro-stamp-out .13s 1.91s linear forwards;
+    animation: stamp-logo .24s 1.53s both;
   }
-  .intro-playing .pixel-fragment {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: scatter-pixel .25s var(--fragment-delay) cubic-bezier(.15,.8,.35,1) both;
-  }
-  .fragment-near { --fragment-delay: 1.62s; --fragment-x: -.9px; --fragment-y: 1px; }
-  .fragment-mid { --fragment-delay: 1.65s; --fragment-x: -2.05px; --fragment-y: 2.9px; }
-  .fragment-far { --fragment-delay: 1.68s; --fragment-x: -3.1px; --fragment-y: 4.2px; }
-
   .pixel-drift {
     transform-box: fill-box;
     transform-origin: center;
@@ -123,13 +112,6 @@ h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-s
   42% { opacity: 1; transform: rotate(-5deg) scale(.86); }
   70% { opacity: 1; transform: rotate(2deg) scale(1.13); }
   100% { opacity: 1; transform: rotate(0) scale(1); }
-}
-@keyframes intro-pixel-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes intro-stamp-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes scatter-pixel {
-  from { opacity: 0; transform: translate(var(--fragment-x), var(--fragment-y)) scale(.55); }
-  36% { opacity: 1; }
-  to { opacity: 1; transform: translate(0, 0) scale(1); }
 }
 @keyframes drift-pixel {
   0% { opacity: 0; transform: translate(var(--drift-in-x), var(--drift-in-y)) scale(.72); }
