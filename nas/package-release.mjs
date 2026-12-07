@@ -25,17 +25,26 @@ try {
   mkdirSync(release);
   execFileSync('git', ['archive', '--format=tar', '-o', source, commit], { cwd: repo });
   execFileSync('tar', ['-xf', source, '-C', release]);
-  const index = join(release, 'index.html');
-  let html = readFileSync(index, 'utf8');
-  for (const asset of ['assets/home.css', 'assets/theme.js', 'assets/brand/gamefeel-logo.svg']) {
-    const file = join(release, asset);
-    const hash = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 12);
-    const versioned = asset.replace(/\.(css|js|svg)$/, `.${hash}.$1`);
-    if (!html.includes(`"${asset}"`) && !html.includes(`"${asset}#`)) throw new Error(`Missing home-page reference: ${asset}`);
-    renameSync(file, join(release, versioned));
-    html = html.replaceAll(`"${asset}"`, `"${versioned}"`).replaceAll(`"${asset}#`, `"${versioned}#`);
+  const pages = ['index.html', 'fireplay/index.html', 'keyboardautolayout/index.html', 'easyinputrebind/index.html'];
+  const versionedAssets = new Map(
+    ['assets/home.css', 'assets/plugins.css', 'assets/theme.js', 'assets/brand/gamefeel-logo.svg'].map(asset => {
+      const file = join(release, asset);
+      const hash = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 12);
+      const versioned = asset.replace(/\.(css|js|svg)$/, `.${hash}.$1`);
+      renameSync(file, join(release, versioned));
+      return [asset, versioned];
+    }),
+  );
+  for (const page of pages) {
+    const file = join(release, page);
+    const prefix = page === 'index.html' ? '' : '../';
+    let html = readFileSync(file, 'utf8');
+    for (const [asset, versioned] of versionedAssets) {
+      html = html.replaceAll(`"${prefix}${asset}"`, `"${prefix}${versioned}"`)
+        .replaceAll(`"${prefix}${asset}#`, `"${prefix}${versioned}#`);
+    }
+    writeFileSync(file, html);
   }
-  writeFileSync(index, html);
   mkdirSync(dirname(output), { recursive: true });
   execFileSync('tar', ['-cf', output, '-C', release, '.']);
   console.log(`Packaged ${commit.slice(0, 12)} with versioned CSS, JS and logo.`);
