@@ -1,6 +1,6 @@
 # gamefeelstudio.com
 
-Source of the GameFeel Studio website: the home page and one documentation page per plugin.
+Source of the GameFeel Studio website: the home page and product pages for the plugins. FirePlay’s product page links to its full reference at `fireplay/docs/`.
 
 The home page showcases only the plugins. Public courses live separately at
 `https://cours.gamefeelstudio.com/`; instructor editions remain protected by Cloudflare Access at

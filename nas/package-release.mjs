@@ -25,7 +25,7 @@ try {
   mkdirSync(release);
   execFileSync('git', ['archive', '--format=tar', '-o', source, commit], { cwd: repo });
   execFileSync('tar', ['-xf', source, '-C', release]);
-  const pages = ['index.html', 'fireplay/index.html', 'keyboardautolayout/index.html', 'easyinputrebind/index.html'];
+  const pages = ['index.html', 'fireplay/index.html', 'fireplay/docs/index.html', 'keyboardautolayout/index.html', 'easyinputrebind/index.html'];
   const versionedAssets = new Map(
     ['assets/home.css', 'assets/plugins.css', 'assets/theme.js', 'assets/intro.js', 'assets/brand/gamefeel-logo.svg'].map(asset => {
       const file = join(release, asset);
@@ -37,7 +37,7 @@ try {
   );
   for (const page of pages) {
     const file = join(release, page);
-    const prefix = page === 'index.html' ? '' : '../';
+    const prefix = '../'.repeat(page.split('/').length - 1);
     let html = readFileSync(file, 'utf8');
     for (const [asset, versioned] of versionedAssets) {
       html = html.replaceAll(`"${prefix}${asset}"`, `"${prefix}${versioned}"`)

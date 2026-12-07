@@ -20,7 +20,7 @@
   --accent: #d76611;
 }
 .plugin-page { background: var(--paper); }
-.plugin-page > main { max-width: none; padding: 0; }
+.plugin-page > main:not(.page-shell) { max-width: none; padding: 0; }
 .plugin-page .wordmark,
 .plugin-page .site-header nav,
 .plugin-page .footer-brand { color: var(--ink); }
@@ -77,7 +77,6 @@
 .product-docs .graph { overflow-x: auto; }
 .product-docs h2 { border-bottom: 1px solid var(--line); padding-bottom: 10px; letter-spacing: -.035em; }
 .product-docs a:hover { text-decoration: underline; }
-.fireplay-page .product-intro { border-bottom: 0; }
 .fireplay-page .topbar { border-top: 1px solid var(--line); scroll-margin-top: -32px; }
 .reference-title { margin: 0; font: 800 18px/1.2 var(--display); letter-spacing: -.035em; }
 .reference-title a { color: var(--ink); }
@@ -89,4 +88,51 @@
 @media (max-width: 760px) {
   .product-intro { grid-template-columns: 1fr; }
   .product-description { font-size: 16px; }
+}
+
+.fireplay-quickstart { padding: clamp(42px, 7vw, 82px) 0; }
+.fireplay-section-heading { max-width: 62ch; }
+.fireplay-section-heading .eyebrow { margin-bottom: 12px; color: var(--accent-ink); }
+.fireplay-section-heading h2,
+.fireplay-docs-link h2 { margin: 0; font: 800 clamp(26px, 4vw, 44px)/1.13 var(--display); letter-spacing: -.045em; }
+.fireplay-section-heading > p:last-child,
+.fireplay-quickstart-grid p,
+.fireplay-first-call p,
+.fireplay-docs-link p { color: var(--muted); line-height: 1.65; }
+.fireplay-quickstart-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.fireplay-quickstart-grid li,
+.fireplay-first-call { border: 1px solid var(--card-line); border-radius: 14px; padding: clamp(18px, 3vw, 28px); background: var(--card); }
+.fireplay-quickstart-grid h3,
+.fireplay-first-call h3 { margin: 0; font: 800 clamp(18px, 2vw, 25px)/1.25 var(--display); letter-spacing: -.035em; }
+.fireplay-quickstart-grid p { margin: 12px 0 0; font-size: 15px; overflow-wrap: anywhere; }
+.fireplay-first-call {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+  align-items: center;
+  gap: 20px 36px;
+  background: var(--featured);
+  border-color: var(--featured-line);
+}
+.fireplay-first-call p { max-width: 62ch; margin: 12px 0; }
+.fireplay-first-call .product-link { display: inline-block; color: var(--accent-ink); }
+.fireplay-blueprint { border: 1px solid #06090e; border-radius: 8px; overflow: hidden; background: #161a21; color: #eceee9; font-size: 13px; }
+.fireplay-blueprint-title { padding: 9px 13px; background: linear-gradient(90deg, #275487, #243346); font-weight: 700; }
+.fireplay-blueprint-pins { display: grid; justify-items: end; gap: 9px; padding: 12px; }
+.fireplay-blueprint-pins span { display: flex; align-items: center; gap: 8px; }
+.fireplay-exec-pin { width: 10px; height: 10px; background: currentColor; clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%); }
+.fireplay-user-pin { width: 10px; height: 10px; border: 2px solid #4d93ff; border-radius: 50%; }
+.fireplay-docs-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 28px 0 36px; border-top: 1px solid var(--line); }
+.fireplay-docs-link h2 { font-size: clamp(23px, 3vw, 31px); }
+.fireplay-docs-link p { max-width: 57ch; margin: 10px 0 0; }
+@media (max-width: 760px) {
+  .fireplay-quickstart-grid,
+  .fireplay-first-call { grid-template-columns: 1fr; }
+  .fireplay-blueprint { width: min(100%, 260px); }
 }
