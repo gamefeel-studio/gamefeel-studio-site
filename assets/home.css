@@ -81,12 +81,12 @@ h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-s
   .intro-playing .brand-logo { transform-origin: 0 0; }
   .intro-playing .intro-backdrop { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; background: var(--paper); }
   .intro-playing .ink-stroke { stroke-dasharray: 1 1; animation: write-ink var(--ink-duration) var(--ink-delay) linear both; }
-  .intro-playing .settled-pixel { display: none; }
+  .intro-playing .wordmark .settled-pixel { animation: intro-pixel-in .13s 1.91s linear both; }
   .intro-playing .logo-stamp {
     display: inline;
     transform-box: fill-box;
     transform-origin: center;
-    animation: stamp-logo .24s 1.53s both;
+    animation: stamp-logo .24s 1.53s both, intro-stamp-out .13s 1.91s linear forwards;
   }
   .intro-playing .pixel-fragment {
     transform-box: fill-box;
@@ -124,6 +124,8 @@ h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-s
   70% { opacity: 1; transform: rotate(2deg) scale(1.13); }
   100% { opacity: 1; transform: rotate(0) scale(1); }
 }
+@keyframes intro-pixel-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-stamp-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes scatter-pixel {
   from { opacity: 0; transform: translate(var(--fragment-x), var(--fragment-y)) scale(.55); }
   36% { opacity: 1; }
