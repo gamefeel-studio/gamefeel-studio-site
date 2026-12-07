@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Package committed public files, giving CSS and JS content-addressed URLs.
+// Package committed public files, giving CSS, JS and the logo content-addressed URLs.
 // Cloudflare can keep caching static files without serving a previous theme.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -27,18 +27,18 @@ try {
   execFileSync('tar', ['-xf', source, '-C', release]);
   const index = join(release, 'index.html');
   let html = readFileSync(index, 'utf8');
-  for (const asset of ['assets/home.css', 'assets/theme.js']) {
+  for (const asset of ['assets/home.css', 'assets/theme.js', 'assets/brand/gamefeel-logo.svg']) {
     const file = join(release, asset);
     const hash = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 12);
-    const versioned = asset.replace(/\.(css|js)$/, `.${hash}.$1`);
-    if (!html.includes(`"${asset}"`)) throw new Error(`Missing home-page reference: ${asset}`);
+    const versioned = asset.replace(/\.(css|js|svg)$/, `.${hash}.$1`);
+    if (!html.includes(`"${asset}"`) && !html.includes(`"${asset}#`)) throw new Error(`Missing home-page reference: ${asset}`);
     renameSync(file, join(release, versioned));
-    html = html.replaceAll(`"${asset}"`, `"${versioned}"`);
+    html = html.replaceAll(`"${asset}"`, `"${versioned}"`).replaceAll(`"${asset}#`, `"${versioned}#`);
   }
   writeFileSync(index, html);
   mkdirSync(dirname(output), { recursive: true });
   execFileSync('tar', ['-cf', output, '-C', release, '.']);
-  console.log(`Packaged ${commit.slice(0, 12)} with versioned CSS and JS.`);
+  console.log(`Packaged ${commit.slice(0, 12)} with versioned CSS, JS and logo.`);
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }

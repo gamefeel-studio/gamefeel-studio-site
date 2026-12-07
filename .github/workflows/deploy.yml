@@ -44,7 +44,7 @@ jobs:
             ProxyCommand cloudflared access ssh --hostname %h
           EOF
 
-      # git archive leaves out export-ignore files; the packager hashes public CSS/JS URLs
+      # git archive leaves out export-ignore files; the packager hashes CSS/JS/logo URLs
       # so cached assets from an earlier release cannot override the current theme.
       - name: Package versioned assets
         run: node nas/package-release.mjs "$RUNNER_TEMP/site.tar"

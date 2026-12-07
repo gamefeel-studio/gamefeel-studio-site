@@ -12,9 +12,14 @@ page; each plugin keeps its own documentation page.
 The home page follows the system color scheme and offers a theme switch; an explicit choice is
 saved in local storage. Its theme is applied before the stylesheet to avoid a bright initial frame.
 Contact links use `contact@gamefeelstudio.com`.
-Both deployment paths run `nas/package-release.mjs`, which gives the CSS and theme script
+Both deployment paths run `nas/package-release.mjs`, which gives the CSS, theme script and logo
 content-hashed filenames in the published archive. This prevents a cached stylesheet from an
 earlier release from overriding a newer theme. Source filenames stay stable in the repository.
+
+The selected logo is the standalone Outfit/Allura wordmark with an orange square at the end.
+`assets/brand/gamefeel-logo.svg` contains outlined letters and inherits the page's text color;
+no font download is needed for the logo. It appears in the header and footer. Exported versions
+for light/dark backgrounds, PNGs, source geometry and reproduction instructions live in `design/brand/`.
 
 MoneyBot remains deployed separately from its own repository and data directory. Its public address is
 `https://moneybot.gamefeelstudio.com/`, routed by the `gamefeel-nas` tunnel to `http://moneybot:4175`

@@ -1,0 +1,38 @@
+{
+  "parts": [
+    {
+      "key": "game",
+      "text": "Game",
+      "x": 0,
+      "baseline": 44,
+      "size": 46,
+      "weight": 650,
+      "spacing": -1.4
+    },
+    {
+      "key": "feel",
+      "text": "feel",
+      "x": 125.5625,
+      "baseline": 44,
+      "size": 65,
+      "weight": 400,
+      "spacing": 0
+    },
+    {
+      "key": "studio",
+      "text": "STUDIO",
+      "x": 0,
+      "baseline": 90,
+      "size": 9,
+      "weight": 400,
+      "spacing": 5.7
+    }
+  ],
+  "pixel": {
+    "x": 205.78125,
+    "y": 38,
+    "width": 6,
+    "height": 6,
+    "radius": 1
+  }
+}
