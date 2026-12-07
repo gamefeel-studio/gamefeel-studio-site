@@ -52,6 +52,12 @@
                 <path class="ink-stroke" pathLength="1" d="M82 150 C207 260 327 396 401 527 C458 635 333 597 269 527 C178 429 91 245 59 120 C9 -70 142 -31 296 159" stroke-width="62" style="--ink-delay: 1.15s; --ink-duration: .36s"/>
               </g>
             </mask>
+            <g id="pixel-loop" fill="#ed9448">
+              <use href="assets/brand/gamefeel-logo.svg#pixel-core"></use>
+              <use class="pixel-drift drift-near" href="assets/brand/gamefeel-logo.svg#pixel-fragment-near"></use>
+              <use class="pixel-drift drift-mid" href="assets/brand/gamefeel-logo.svg#pixel-fragment-mid"></use>
+              <use class="pixel-drift drift-far" href="assets/brand/gamefeel-logo.svg#pixel-fragment-far"></use>
+            </g>
           </defs>
           <use href="assets/brand/gamefeel-logo.svg#game"></use>
           <use href="assets/brand/gamefeel-logo.svg#studio"></use>
@@ -61,6 +67,8 @@
             <use class="pixel-fragment fragment-mid" href="assets/brand/gamefeel-logo.svg#pixel-fragment-mid"></use>
             <use class="pixel-fragment fragment-far" href="assets/brand/gamefeel-logo.svg#pixel-fragment-far"></use>
           </g>
+          <use class="settled-pixel" href="#pixel-loop"></use>
+          <use class="static-pixel" href="assets/brand/gamefeel-logo.svg#logo-period"></use>
           <g class="handwritten-feel" fill="currentColor" opacity=".92">
             <use href="assets/brand/gamefeel-logo.svg#feel-f" mask="url(#write-f)"></use>
             <use href="assets/brand/gamefeel-logo.svg#feel-e-first" mask="url(#write-e-first)"></use>
@@ -81,14 +89,14 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Independent tools. Unreal possibilities.</p>
-          <h1 id="hero-title" aria-label="Less setup. More game.">Less setup.<br>More game<svg class="hero-period" viewBox="205.78 35.33 8.42 8.67" width="8.42" height="8.67" aria-hidden="true"><use href="assets/brand/gamefeel-logo.svg#logo-period"></use></svg></h1>
+          <h1 id="hero-title" aria-label="Less setup. More game.">Less setup.<br>More game<svg class="hero-period" viewBox="205.78 35.33 8.42 8.67" width="8.42" height="8.67" aria-hidden="true"><use class="settled-pixel" href="#pixel-loop"></use><use class="static-pixel" href="assets/brand/gamefeel-logo.svg#logo-period"></use></svg></h1>
           <p class="hero-description">Connect your game. Make controls feel right.<br>Get back to building what makes it yours.</p>
           <a class="button button-primary" href="#plugins">Find your next plugin <span aria-hidden="true">↘</span></a>
         </div>
         <div class="hero-art">
           <input class="orbit-pause" type="checkbox" id="orbit-pause">
-          <label class="orbit-control" for="orbit-pause" title="Pause plugin animation">
-            <span class="orbit-control-label">Pause plugin animation</span>
+          <label class="orbit-control" for="orbit-pause" title="Pause decorative animations">
+            <span class="orbit-control-label">Pause decorative animations</span>
             <span class="orbit-pause-symbol" aria-hidden="true">Ⅱ</span>
             <span class="orbit-play-symbol" aria-hidden="true">▶</span>
           </label>
