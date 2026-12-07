@@ -260,7 +260,7 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
         <tr><td class="sig pure">IsKeyAllowedInSlot</td><td class="doc">Pure · true when a key fits a column: keyboard keys and mouse buttons for Primary and Secondary, gamepad buttons for Gamepad.</td></tr>
         <tr><td class="sig pure">GetKeyDisplayName</td><td class="doc">Pure · a key’s name to show; <span class="mono">Short</span> drops the “Gamepad” prefix (<em>Face Button Bottom</em>).</td></tr>
         <tr><td class="sig pure">GetRebindUserSettings</td><td class="doc">Pure · the player’s Enhanced Input user settings, to save or read profiles yourself.</td></tr>
-        <tr><td class="sig">bSaveOnChange</td><td class="doc">Save the player’s settings after each change. On by default.</td></tr>
+        <tr><td class="sig">bSaveOnChange</td><td class="doc">Save the player’s settings asynchronously after each change. On by default. User settings are notified before serialization, including after a Replace transaction.</td></tr>
         <tr><td class="sig event">OnKeyChanged</td><td class="doc">Command, Slot, New Key · a column has a new key: rebound, cleared, reset, or cleared by a <span class="mono">Replace</span>. New Key is invalid when cleared.</td></tr>
         <tr><td class="sig event">OnConflict</td><td class="doc">Request · the key is used by other commands. <span class="mono">Request</span> holds the command, column, key, the conflicts, a ready-made <span class="mono">Message</span> and <span class="mono">Can Replace</span>.</td></tr>
         <tr><td class="sig event">OnConflictResolved</td><td class="doc">Request, Choice · the pending conflict was answered, or cancelled by a new request.</td></tr>
@@ -331,7 +331,10 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
   <ul>
     <li>With <em>Auto Prepare Player Mappings</em>, generated names change when the context, the action or the modifiers change, and the keys saved under the old name are lost. Prepare the contexts before shipping.</li>
     <li>Commands with a display name set in their player-mappable settings show that name; others show the input action name (<span class="mono">IA_MoveForward</span> &rarr; <em>Move Forward</em>).</li>
-    <li>Works on every platform supported by Enhanced Input user settings.</li>
+    <li>Unreal Engine 5.8, tested on Windows (Win64). The runtime uses engine APIs; other platforms have not been validated.</li>
+    <li>Input-mode queries and native key-profile restrictions determine the active command list. <span class="mono">Include Inactive</span> also lists other registered commands. Conflict checks respect which contexts can currently be active together.</li>
+    <li>Keyboard and gamepad contexts can be separate. Registration and reload retain customized or cleared columns. Editing a prepared context updates defaults and metadata while preserving player choices under stable mapping names.</li>
+    <li>Optional <a href="/keyboardautolayout/">Keyboard Auto Layout</a> integration: automatic keyboard defaults follow the layout; customized keys remain fixed and the menu displays their physical key names. Selecting the current default, or using Reset, restores automatic behavior. Each plugin works independently.</li>
   </ul>
 
   <footer>&copy; GameFeel Studio</footer>

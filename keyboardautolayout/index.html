@@ -262,6 +262,7 @@ details.ref[open] > summary::after { content: "  \2212"; }
       <table class="fields">
         <tr><td class="sig pure">GetEffectiveKeyForAction</td><td class="doc">Pure · the first key mapped to an action for this player after adaptation and rebinding. <span class="mono">Keyboard Only</span> (default on) ignores mouse and gamepad keys. Invalid when nothing matches.</td></tr>
         <tr><td class="sig event">OnEffectiveKeyboardMappingsChanged</td><td class="doc">Fires after Enhanced Input rebuilds the player’s mappings: layout change, context change or rebinding.</td></tr>
+        <tr><td class="sig pure">GetEffectiveMappingContext</td><td class="doc">Pure · returns the retained context after translation for this local player, or the supplied source if none is cached. Integration code can inspect private bindings without relying on temporary global redirects.</td></tr>
       </table>
     </div>
   </div>
@@ -293,7 +294,10 @@ details.ref[open] > summary::after { content: "  \2212"; }
   <h2 id="notes">Good to know</h2>
   <ul class="small">
     <li>Windows only (Win64): detection uses the Windows keyboard layout. Dedicated servers skip it.</li>
-    <li>Works with any rebinding system built on Enhanced Input user settings.</li>
+    <li>Uses Enhanced Input user settings for player bindings. Automatic defaults follow the keyboard layout; customized keys remain fixed.</li>
+    <li>Optional <a href="/easyinputrebind/">Easy Input Rebind</a> integration: prepare contexts and use the menu as usual. Each plugin also works independently. Choosing the current default in the rebind menu, or using Reset, restores automatic layout behavior.</li>
+    <li>Explicit choices equal to an authored or adapted default are saved as <code>KeyboardAutoLayout_Explicit_&lt;Key&gt;</code>. Keep Keyboard Auto Layout enabled in released games that use these saved bindings.</li>
+    <li>Context edits refresh runtime copies while preserving the original input actions. Changes to key settings, modifiers, triggers and input-mode queries are included.</li>
     <li>The one-time Base Layout question lives in an editor-only module: none of it ships in your game.</li>
   </ul>
 
