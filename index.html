@@ -22,7 +22,42 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page-shell">
     <header class="site-header">
-      <a class="wordmark" href="./" aria-label="GameFeel Studio home"><svg class="brand-logo" viewBox="-0.7120 3.8050 215.0895 87.2850" width="215.09" height="87.28" aria-hidden="true"><defs><clipPath id="feel-reveal"><rect class="feel-reveal" x="108" y="0" width="109" height="74"/></clipPath></defs><use href="assets/brand/gamefeel-logo.svg#game"></use><use href="assets/brand/gamefeel-logo.svg#studio"></use><use href="assets/brand/gamefeel-logo.svg#logo-period"></use><use href="assets/brand/gamefeel-logo.svg#feel" clip-path="url(#feel-reveal)"></use></svg></a>
+      <a class="wordmark" href="./" aria-label="GameFeel Studio home">
+        <svg class="brand-logo" viewBox="-0.7120 3.8050 215.0895 87.2850" width="215.09" height="87.28" aria-hidden="true">
+          <defs>
+            <mask id="write-f" maskUnits="userSpaceOnUse" x="108" y="0" width="109" height="74">
+              <g transform="translate(125.5625 44) scale(.065 -.065)">
+                <path class="ink-stroke" pathLength="1" d="M151 147 C215 320 284 587 417 587 C468 587 476 546 447 485 C375 344 253 226 137 151 C95 50 42 -110 9 -222 Q-30 -316 -64 -335" stroke-width="120" style="--ink-delay: .15s; --ink-duration: .78s"/>
+                <path class="ink-stroke" pathLength="1" d="M52 154 Q125 145 194 161 Q262 172 316 175" stroke-width="64" style="--ink-delay: .86s; --ink-duration: .20s"/>
+              </g>
+            </mask>
+            <mask id="write-e-first" maskUnits="userSpaceOnUse" x="108" y="0" width="109" height="74">
+              <g transform="translate(144.0875 44) scale(.065 -.065)">
+                <path class="ink-stroke" pathLength="1" d="M123 119 C189 131 317 191 310 255 C306 335 205 273 140 214 C69 151 36 83 51 41 C84 -57 278 21 383 159" stroke-width="68" style="--ink-delay: 1.01s; --ink-duration: .48s"/>
+              </g>
+            </mask>
+            <mask id="write-e-second" maskUnits="userSpaceOnUse" x="108" y="0" width="109" height="74">
+              <g transform="translate(164.8225 44) scale(.065 -.065)">
+                <path class="ink-stroke" pathLength="1" d="M123 119 C189 131 317 191 310 255 C306 335 205 273 140 214 C69 151 36 83 51 41 C84 -57 278 21 383 159" stroke-width="68" style="--ink-delay: 1.40s; --ink-duration: .48s"/>
+              </g>
+            </mask>
+            <mask id="write-l" maskUnits="userSpaceOnUse" x="108" y="0" width="109" height="74">
+              <g transform="translate(185.5575 44) scale(.065 -.065)">
+                <path class="ink-stroke" pathLength="1" d="M82 150 C207 260 327 396 401 527 C458 635 333 597 269 527 C178 429 91 245 59 120 C9 -70 142 -31 296 159" stroke-width="62" style="--ink-delay: 1.78s; --ink-duration: .60s"/>
+              </g>
+            </mask>
+          </defs>
+          <use href="assets/brand/gamefeel-logo.svg#game"></use>
+          <use href="assets/brand/gamefeel-logo.svg#studio"></use>
+          <use href="assets/brand/gamefeel-logo.svg#logo-period"></use>
+          <g class="handwritten-feel" fill="currentColor" opacity=".92">
+            <use href="assets/brand/gamefeel-logo.svg#feel-f" mask="url(#write-f)"></use>
+            <use href="assets/brand/gamefeel-logo.svg#feel-e-first" mask="url(#write-e-first)"></use>
+            <use href="assets/brand/gamefeel-logo.svg#feel-e-second" mask="url(#write-e-second)"></use>
+            <use href="assets/brand/gamefeel-logo.svg#feel-l" mask="url(#write-l)"></use>
+          </g>
+        </svg>
+      </a>
       <nav aria-label="Main navigation">
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden>
           <svg class="theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5a8.6 8.6 0 1 0 9.6 9.6Z"/></svg>
@@ -39,16 +74,26 @@
           <p class="hero-description">Connect your game. Make controls feel right.<br>Get back to building what makes it yours.</p>
           <a class="button button-primary" href="#plugins">Find your next plugin <span aria-hidden="true">↘</span></a>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-orbit orbit-outer"></div><div class="art-orbit orbit-inner"></div>
-          <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
-          <div class="art-label label-one">MADE TO PLAY WELL TOGETHER</div>
-          <div class="orbit-track">
-            <div class="orbit-slot tile-fireplay"><div class="plugin-tile"><img src="assets/plugins/fireplay.png" width="128" height="128" alt=""><span>Connect.</span></div></div>
-            <div class="orbit-slot tile-layout"><div class="plugin-tile"><img src="assets/plugins/keyboard-auto-layout.png" width="128" height="128" alt=""><span>Adapt.</span></div></div>
-            <div class="orbit-slot tile-rebind"><div class="plugin-tile"><img src="assets/plugins/easy-input-rebind.png" width="128" height="128" alt=""><span>Make it yours.</span></div></div>
+        <div class="hero-art">
+          <input class="orbit-pause" type="checkbox" id="orbit-pause">
+          <label class="orbit-control" for="orbit-pause" title="Pause plugin animation">
+            <span class="orbit-control-label">Pause plugin animation</span>
+            <span class="orbit-pause-symbol" aria-hidden="true">Ⅱ</span>
+            <span class="orbit-play-symbol" aria-hidden="true">▶</span>
+          </label>
+          <div class="art-cross cross-one" aria-hidden="true">+</div><div class="art-cross cross-two" aria-hidden="true">+</div>
+          <div class="art-label label-one" aria-hidden="true">MADE TO PLAY WELL TOGETHER</div>
+          <div class="orbit-stage" aria-hidden="true">
+            <div class="orbit-plane">
+              <div class="art-orbit orbit-outer"></div><div class="art-orbit orbit-inner"></div>
+              <div class="orbit-track">
+                <div class="orbit-slot tile-fireplay"><div class="orbit-facing"><div class="plugin-tile"><img src="assets/plugins/fireplay.png" width="128" height="128" alt=""><span>Connect.</span></div></div></div>
+                <div class="orbit-slot tile-layout"><div class="orbit-facing"><div class="plugin-tile"><img src="assets/plugins/keyboard-auto-layout.png" width="128" height="128" alt=""><span>Adapt.</span></div></div></div>
+                <div class="orbit-slot tile-rebind"><div class="orbit-facing"><div class="plugin-tile"><img src="assets/plugins/easy-input-rebind.png" width="128" height="128" alt=""><span>Make it yours.</span></div></div></div>
+              </div>
+            </div>
           </div>
-          <div class="art-label label-two">LESS FRICTION, MORE FLOW.</div>
+          <div class="art-label label-two" aria-hidden="true">LESS FRICTION, MORE FLOW.</div>
         </div>
       </section>
       <section class="plugins-section" id="plugins" aria-labelledby="plugins-title">

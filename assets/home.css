@@ -51,28 +51,41 @@ h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-s
 .button-primary { background: var(--button); color: var(--button-ink); transition: background .18s ease, transform .18s ease; }
 .button-primary:hover { background: var(--button-hover); transform: translateY(-2px); }
 .button-primary span { color: var(--button-accent); font-size: 20px; line-height: 1; }
-.hero-art { position: relative; width: 100%; height: 430px; --orbit-size: 292px; }
-.art-orbit { position: absolute; border: 1px solid var(--orbit); border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.hero-art { position: relative; width: 100%; height: 360px; --orbit-size: 292px; --orbit-tilt: 72deg; }
+.orbit-stage { position: absolute; inset: 0; perspective: 700px; pointer-events: none; }
+.orbit-plane, .orbit-track, .orbit-slot, .orbit-facing { transform-style: preserve-3d; }
+.orbit-plane { position: absolute; top: 50%; left: 50%; transform: rotateX(var(--orbit-tilt)); }
+.art-orbit { position: absolute; border: 2px solid var(--orbit); border-radius: 50%; transform: translate(-50%, -50%); }
 .orbit-outer { width: var(--orbit-size); height: var(--orbit-size); }
-.orbit-inner { width: 230px; height: 230px; }
-.art-orbit::after { content: ""; position: absolute; height: 6px; width: 6px; background: var(--orbit-dot); border-radius: 50%; top: 15%; left: 14%; }
+.orbit-inner { width: calc(var(--orbit-size) * .68); height: calc(var(--orbit-size) * .68); }
+.art-orbit::after { content: ""; position: absolute; height: 7px; width: 7px; background: var(--orbit-dot); border-radius: 50%; top: 15%; left: 14%; }
 .orbit-inner::after { top: auto; bottom: 3%; left: 30%; }
-.orbit-track { position: absolute; width: var(--orbit-size); height: var(--orbit-size); top: 50%; left: 50%; translate: -50% -50%; }
-.orbit-slot { position: absolute; top: 50%; left: 50%; width: 0; height: 0; transform: rotate(var(--angle)) translateY(calc(var(--orbit-size) / -2)) rotate(calc(-1 * var(--angle))); }
-.tile-fireplay { --angle: 0deg; }
-.tile-layout { --angle: -120deg; }
-.tile-rebind { --angle: 120deg; }
-.plugin-tile { position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 98px; height: 98px; border-radius: 25px; background: var(--paper); }
-.plugin-tile img { width: 92px; height: 92px; filter: drop-shadow(0 10px 14px var(--icon-shadow)); }
+@property --orbit-turn { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.orbit-track { --orbit-turn: 0deg; position: absolute; transform: rotateZ(var(--orbit-turn)); }
+.orbit-slot { position: absolute; transform: rotateZ(var(--angle)) translateY(calc(var(--orbit-size) / -2)); }
+.orbit-facing { position: absolute; transform: rotateZ(calc(0deg - var(--angle) - var(--orbit-turn))) rotateX(calc(0deg - var(--orbit-tilt))); }
+.tile-fireplay { --angle: 57deg; }
+.tile-layout { --angle: 177deg; }
+.tile-rebind { --angle: 297deg; }
+.plugin-tile { position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 124px; height: 124px; border-radius: 29px; background: var(--paper); }
+.plugin-tile img { width: 116px; height: 116px; filter: drop-shadow(0 10px 14px var(--icon-shadow)); }
 .plugin-tile span { position: absolute; top: calc(100% + 3px); padding: 2px 6px; border-radius: 4px; background: var(--paper); font-size: 12px; font-weight: 650; white-space: nowrap; }
+.ink-stroke { fill: none; stroke: white; stroke-linecap: round; stroke-linejoin: round; }
+.orbit-control, .orbit-pause { display: none; }
+.orbit-control-label, .orbit-pause { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: no-preference) {
-  .feel-reveal { transform-box: fill-box; transform-origin: left center; animation: write-feel 1s .16s ease-out both; }
-  .orbit-track { animation: orbit-turn 4.8s .18s cubic-bezier(.45,.02,.47,1) both; }
-  .plugin-tile { animation: orbit-counterturn 4.8s .18s cubic-bezier(.45,.02,.47,1) both; }
+  .ink-stroke { stroke-dasharray: 1 1; animation: write-ink var(--ink-duration) var(--ink-delay) linear both; }
+  .orbit-track { animation: orbit-turn 26s linear infinite; }
+  .orbit-pause { display: block; }
+  .orbit-control { position: absolute; z-index: 1; right: 0; bottom: 0; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; font-size: 13px; }
+  .orbit-control:hover { color: var(--accent); border-color: var(--accent); }
+  .orbit-pause:focus-visible + .orbit-control { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .orbit-play-symbol, .orbit-pause:checked + .orbit-control .orbit-pause-symbol { display: none; }
+  .orbit-pause:checked + .orbit-control .orbit-play-symbol { display: block; }
+  .orbit-pause:checked ~ .orbit-stage .orbit-track { animation-play-state: paused; }
 }
-@keyframes write-feel { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes orbit-turn { to { rotate: 360deg; } }
-@keyframes orbit-counterturn { to { rotate: -360deg; } }
+@keyframes write-ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes orbit-turn { to { --orbit-turn: 360deg; } }
 .art-label { position: absolute; font-size: 8px; font-weight: 650; letter-spacing: 2px; color: var(--art-label); white-space: nowrap; }
 .label-one { top: 2px; left: 50%; transform: translateX(-50%); }
 .label-two { bottom: 0; left: 50%; transform: translateX(-50%); }
@@ -148,9 +161,9 @@ h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-s
   .hero .eyebrow { font-size: 8px; letter-spacing: 1.35px; margin-bottom: 23px; }
   h1 { font-size: clamp(52px, 11vw, 76px); line-height: 1.08; letter-spacing: -3px; }
   .hero-description { font-size: 15px; margin: 23px 0; }
-  .hero-art { max-width: 390px; margin: -20px auto -18px; height: 350px; transform: scale(.78); --orbit-size: 238px; }
-  .label-one { top: -9px; }
-  .label-two { bottom: -15px; }
+  .hero-art { max-width: 390px; margin: -20px auto -18px; height: 285px; --orbit-size: clamp(148px, 52vw, 232px); }
+  .plugin-tile { width: 100px; height: 100px; border-radius: 24px; }
+  .plugin-tile img { width: 94px; height: 94px; }
   .section-heading { flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 23px; }
   .section-heading h2 { font-size: 25px; letter-spacing: -.9px; }
   .section-heading .eyebrow { font-size: 9px; }
