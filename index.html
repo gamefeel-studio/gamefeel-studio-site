@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#14181e">
   <meta name="color-scheme" content="dark light">
   <script src="assets/theme.js"></script>
+  <script defer src="assets/intro.js"></script>
   <title>GameFeel Studio — Less setup. More game.</title>
   <meta name="description" content="Unreal Engine plugins that get out of your way. Connect your game with FirePlay, adapt to every keyboard with Keyboard Auto Layout, and give players control with Easy Input Rebind.">
   <link rel="canonical" href="https://gamefeelstudio.com/">
@@ -19,6 +20,7 @@
   <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
+  <div class="intro-backdrop" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page-shell">
     <header class="site-header">
@@ -30,30 +32,30 @@
             </clipPath>
             <mask id="write-f" maskUnits="userSpaceOnUse" x="108" y="0" width="109" height="74">
               <g transform="translate(125.5625 44) scale(.065 -.065)">
-                <path class="ink-stroke" pathLength="1" d="M163 160 C253 226 375 344 447 485 C476 546 468 587 417 587 C296 587 211 326 151 168" stroke-width="70" style="--ink-delay: .12s; --ink-duration: .38s"/>
-                <path class="ink-stroke" pathLength="1" d="M151 168 C113 68 42 -110 9 -222 Q-30 -316 -64 -335" stroke-width="120" clip-path="url(#feel-f-stem)" style="--ink-delay: .50s; --ink-duration: .27s"/>
-                <path class="ink-stroke" pathLength="1" d="M52 154 Q125 145 194 161 Q262 172 316 175" stroke-width="64" style="--ink-delay: .79s; --ink-duration: .20s"/>
+                <path class="ink-stroke" pathLength="1" d="M163 160 C253 226 375 344 447 485 C476 546 468 587 417 587 C296 587 211 326 151 168" stroke-width="70" style="--ink-delay: .06s; --ink-duration: .26s"/>
+                <path class="ink-stroke" pathLength="1" d="M151 168 C113 68 42 -110 9 -222 Q-30 -316 -64 -335" stroke-width="120" clip-path="url(#feel-f-stem)" style="--ink-delay: .32s; --ink-duration: .18s"/>
+                <path class="ink-stroke" pathLength="1" d="M52 154 Q125 145 194 161 Q262 172 316 175" stroke-width="64" style="--ink-delay: .51s; --ink-duration: .13s"/>
               </g>
             </mask>
             <mask id="write-e-first" maskUnits="userSpaceOnUse" x="108" y="0" width="109" height="74">
               <g transform="translate(144.0875 44) scale(.065 -.065)">
-                <path class="ink-stroke" pathLength="1" d="M123 119 C189 131 317 191 310 255 C306 335 205 273 140 214 C69 151 36 83 51 41 C84 -57 278 21 383 159" stroke-width="68" style="--ink-delay: 1.01s; --ink-duration: .48s"/>
+                <path class="ink-stroke" pathLength="1" d="M123 119 C189 131 317 191 310 255 C306 335 205 273 140 214 C69 151 36 83 51 41 C84 -57 278 21 383 159" stroke-width="68" style="--ink-delay: .65s; --ink-duration: .31s"/>
               </g>
             </mask>
             <mask id="write-e-second" maskUnits="userSpaceOnUse" x="108" y="0" width="109" height="74">
               <g transform="translate(164.8225 44) scale(.065 -.065)">
-                <path class="ink-stroke" pathLength="1" d="M123 119 C189 131 317 191 310 255 C306 335 205 273 140 214 C69 151 36 83 51 41 C84 -57 278 21 383 159" stroke-width="68" style="--ink-delay: 1.40s; --ink-duration: .48s"/>
+                <path class="ink-stroke" pathLength="1" d="M123 119 C189 131 317 191 310 255 C306 335 205 273 140 214 C69 151 36 83 51 41 C84 -57 278 21 383 159" stroke-width="68" style="--ink-delay: .90s; --ink-duration: .31s"/>
               </g>
             </mask>
             <mask id="write-l" maskUnits="userSpaceOnUse" x="108" y="0" width="109" height="74">
               <g transform="translate(185.5575 44) scale(.065 -.065)">
-                <path class="ink-stroke" pathLength="1" d="M82 150 C207 260 327 396 401 527 C458 635 333 597 269 527 C178 429 91 245 59 120 C9 -70 142 -31 296 159" stroke-width="62" style="--ink-delay: 1.78s; --ink-duration: .60s"/>
+                <path class="ink-stroke" pathLength="1" d="M82 150 C207 260 327 396 401 527 C458 635 333 597 269 527 C178 429 91 245 59 120 C9 -70 142 -31 296 159" stroke-width="62" style="--ink-delay: 1.15s; --ink-duration: .36s"/>
               </g>
             </mask>
           </defs>
           <use href="assets/brand/gamefeel-logo.svg#game"></use>
           <use href="assets/brand/gamefeel-logo.svg#studio"></use>
-          <use href="assets/brand/gamefeel-logo.svg#logo-period"></use>
+          <use class="logo-stamp" href="assets/brand/gamefeel-logo.svg#logo-period"></use>
           <g class="handwritten-feel" fill="currentColor" opacity=".92">
             <use href="assets/brand/gamefeel-logo.svg#feel-f" mask="url(#write-f)"></use>
             <use href="assets/brand/gamefeel-logo.svg#feel-e-first" mask="url(#write-e-first)"></use>

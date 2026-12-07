@@ -71,10 +71,20 @@ h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-s
 .plugin-tile img { width: 116px; height: 116px; filter: drop-shadow(0 10px 14px var(--icon-shadow)); }
 .plugin-tile span { position: absolute; top: calc(100% + 3px); padding: 2px 6px; border-radius: 4px; background: var(--paper); font-size: 12px; font-weight: 650; white-space: nowrap; }
 .ink-stroke { fill: none; stroke: white; stroke-linecap: round; stroke-linejoin: round; }
+.intro-backdrop { display: none; }
 .orbit-control, .orbit-pause { display: none; }
 .orbit-control-label, .orbit-pause { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: no-preference) {
-  .ink-stroke { stroke-dasharray: 1 1; animation: write-ink var(--ink-duration) var(--ink-delay) linear both; }
+  .intro-playing .wordmark { position: relative; z-index: 31; }
+  .intro-playing .brand-logo { transform-origin: 0 0; }
+  .intro-playing .intro-backdrop { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; background: var(--paper); }
+  .intro-playing .ink-stroke { stroke-dasharray: 1 1; animation: write-ink var(--ink-duration) var(--ink-delay) linear both; }
+  .intro-playing .logo-stamp {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: stamp-logo .24s 1.53s both;
+  }
+
   .orbit-track { animation: orbit-turn 26s linear infinite; }
   .orbit-pause { display: block; }
   .orbit-control { position: absolute; z-index: 1; right: 0; bottom: 0; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; font-size: 13px; }
@@ -82,9 +92,16 @@ h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-s
   .orbit-pause:focus-visible + .orbit-control { outline: 3px solid var(--accent); outline-offset: 3px; }
   .orbit-play-symbol, .orbit-pause:checked + .orbit-control .orbit-pause-symbol { display: none; }
   .orbit-pause:checked + .orbit-control .orbit-play-symbol { display: block; }
+  .intro-playing .orbit-track,
   .orbit-pause:checked ~ .orbit-stage .orbit-track { animation-play-state: paused; }
 }
 @keyframes write-ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes stamp-logo {
+  0% { opacity: 0; transform: translate(2px, -7px) rotate(14deg) scale(2.5); }
+  42% { opacity: 1; transform: rotate(-5deg) scale(.86); }
+  70% { opacity: 1; transform: rotate(2deg) scale(1.13); }
+  100% { opacity: 1; transform: rotate(0) scale(1); }
+}
 @keyframes orbit-turn { to { --orbit-turn: 360deg; } }
 .art-label { position: absolute; font-size: 8px; font-weight: 650; letter-spacing: 2px; color: var(--art-label); white-space: nowrap; }
 .label-one { top: 2px; left: 50%; transform: translateX(-50%); }
