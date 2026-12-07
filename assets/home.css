@@ -84,6 +84,14 @@ h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-s
     transform-origin: center;
     animation: stamp-logo .24s 1.53s both;
   }
+  .intro-playing .pixel-fragment {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: scatter-pixel .25s var(--fragment-delay) cubic-bezier(.15,.8,.35,1) both;
+  }
+  .fragment-near { --fragment-delay: 1.62s; --fragment-x: -.9px; --fragment-y: 1px; }
+  .fragment-mid { --fragment-delay: 1.65s; --fragment-x: -2.05px; --fragment-y: 2.9px; }
+  .fragment-far { --fragment-delay: 1.68s; --fragment-x: -3.1px; --fragment-y: 4.2px; }
 
   .orbit-track { animation: orbit-turn 26s linear infinite; }
   .orbit-pause { display: block; }
@@ -101,6 +109,11 @@ h1 { margin: 0; font: 800 clamp(54px, 6.5vw, 84px)/1.07 var(--display); letter-s
   42% { opacity: 1; transform: rotate(-5deg) scale(.86); }
   70% { opacity: 1; transform: rotate(2deg) scale(1.13); }
   100% { opacity: 1; transform: rotate(0) scale(1); }
+}
+@keyframes scatter-pixel {
+  from { opacity: 0; transform: translate(var(--fragment-x), var(--fragment-y)) scale(.55); }
+  36% { opacity: 1; }
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
 }
 @keyframes orbit-turn { to { --orbit-turn: 360deg; } }
 .art-label { position: absolute; font-size: 8px; font-weight: 650; letter-spacing: 2px; color: var(--art-label); white-space: nowrap; }

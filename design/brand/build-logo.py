@@ -61,9 +61,16 @@ for part in geometry['parts']:
     opacity = ' opacity="0.92"' if part['key'] == 'feel' else ''
     groups.append(f'<g id="{part["key"]}" data-part="{part["key"]}" fill="currentColor"{opacity}>{"".join(paths)}</g>')
 
-p = geometry['pixel']
-bounds.append((p['x'], p['y'], p['x'] + p['width'], p['y'] + p['height']))
-groups.append(f'<rect id="logo-period" x="{p["x"]:.4f}" y="{p["y"]:.4f}" width="{p["width"]}" height="{p["height"]}" rx="{p["radius"]}" fill="#ed9448"/>')
+# Stepped mark and detached pixels.
+bounds.append((205.78, 35.33, 214.20, 44))
+groups.append(
+    '<g id="logo-period" fill="#ed9448">'
+    '<path id="pixel-core" d="M206.48 38H208.92V39.46H210.36V40.92H211.78V43.3Q211.78 44 211.08 44H206.48Q205.78 44 205.78 43.3V38.7Q205.78 38 206.48 38Z"/>'
+    '<rect id="pixel-fragment-near" x="210.52" y="38.56" width="1.50" height="1.50"/>'
+    '<rect id="pixel-fragment-mid" x="211.44" y="36.55" width="1.25" height="1.25"/>'
+    '<rect id="pixel-fragment-far" x="213.16" y="35.33" width="1.04" height="1.04"/>'
+    '</g>'
+)
 left = min(b[0] for b in bounds) - 1
 top = min(b[1] for b in bounds) - 1
 width = max(b[2] for b in bounds) - left + 1
