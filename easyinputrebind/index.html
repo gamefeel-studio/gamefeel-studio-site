@@ -8,123 +8,20 @@
 <title>Easy Input Rebind | GameFeel Studio</title>
 <meta name="description" content="In-game keyboard, mouse and gamepad rebinding for Unreal Engine Enhanced Input: a ready-made controls menu, conflict handling, reset and saved player settings. One right-click prepares your mapping contexts.">
 <link rel="canonical" href="https://gamefeelstudio.com/easyinputrebind/">
+<script>
+  function forwardReferenceLink() {
+    const hash = location.hash;
+    if (hash && !['#main', '#product-title', '#setup', '#demo'].includes(hash)) {
+      location.replace('./docs/' + location.search + hash);
+    }
+  }
+  forwardReferenceLink();
+  window.addEventListener('hashchange', forwardReferenceLink);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@500;600;650;700;750;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/home.css">
-<style>
-:root {
-  --bg: #eef0f3; --surface: #ffffff; --surface-2: #f6f7f9; --ink: #18202c; --ink-2: #4a5566; --ink-3: #6f7a8b; --line: #d9dde4;
-  --accent: #d9761a; --accent-ink: #9a4f0b; --grid: rgba(24, 32, 44, 0.045); --hd: #3a6ea8;
-  --f-display: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
-  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  --r: 6px;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #15181d; --surface: #1d2128; --surface-2: #232831; --ink: #e6e9ee; --ink-2: #aab3c0; --ink-3: #828c9b; --line: #313844;
-    --accent: #f0913a; --accent-ink: #f6b072; --grid: rgba(255, 255, 255, 0.035); --hd: #3d74b3; color-scheme: dark; }
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0; color: var(--ink); font: 16px/1.6 var(--f-body);
-  background: var(--bg);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-a { color: var(--accent-ink); }
-code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
-main { max-width: 820px; margin: 0 auto; padding: 56px 16px 64px; }
-h1 { font: 700 42px/1.05 var(--f-display); margin: 0 0 8px; letter-spacing: 0.01em; }
-h2 { font: 700 26px/1.1 var(--f-display); margin: 48px 0 14px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
-h2:first-of-type { margin-top: 0; }
-p { color: var(--ink-2); }
-ol, ul { color: var(--ink-2); padding-left: 22px; }
-li { margin-bottom: 6px; }
-pre {
-  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r);
-  padding: 14px 16px; overflow-x: auto; font: 13px/1.5 var(--f-mono); color: var(--ink);
-}
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-bottom: 16px; }
-.card header { background: var(--hd); color: #fff; padding: 9px 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.card header .name { font: 600 18px/1.2 var(--f-display); }
-.card header .kind { font: 500 12px var(--f-mono); opacity: 0.85; }
-.card .body { padding: 16px; }
-.card .body > p:first-child { margin-top: 0; }
-table.fields { width: 100%; border-collapse: collapse; }
-table.fields td { padding: 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
-table.fields tr:first-child td { border-top: none; }
-table.fields td:first-child { padding-right: 16px; width: 1%; white-space: nowrap; }
-@media (max-width: 640px) {
-  table.fields tr, table.fields td { display: block; }
-  table.fields tr + tr { border-top: 1px solid var(--line); }
-  table.fields td:first-child { width: auto; padding: 9px 0 0; white-space: normal; overflow-wrap: anywhere; }
-  table.fields td + td { padding: 2px 0 9px; border-top: 0; }
-}
-table.fields .sig { font: 13px var(--f-mono); color: var(--ink); }
-table.fields .pure { color: #4f8a3d; }
-table.fields .event { color: #a83a32; }
-table.fields .doc { color: var(--ink-2); font-size: 14px; }
-footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
-
-/* Keyboard diagram: the whole plugin in one picture -- same fingers, different letters. */
-.diagram { margin: 18px 0; }
-.diagram svg { width: 100%; height: auto; max-width: 620px; display: block; margin: 0 auto; }
-.key { fill: var(--surface-2); stroke: var(--line); }
-.key.hl { fill: var(--accent); stroke: var(--accent-ink); }
-.key-label { font: 600 13px var(--f-mono); fill: var(--ink-2); text-anchor: middle; dominant-baseline: central; }
-.key-label.hl { fill: #fff; }
-.diagram-label { font: 700 17px var(--f-display); fill: var(--ink); text-anchor: middle; }
-.diagram-caption { font: 700 13px var(--f-mono); fill: var(--accent-ink); text-anchor: middle; }
-.diagram-arrow { font: 400 26px var(--f-body); fill: var(--ink-3); text-anchor: middle; }
-.diagram-arrow-label { font: 500 10.5px var(--f-mono); fill: var(--ink-3); text-anchor: middle; }
-.note {
-  margin: 14px 0 0; padding: 9px 12px; border-left: 3px solid var(--accent);
-  background: var(--surface-2); border-radius: 0 6px 6px 0; font-size: 13.5px; color: var(--ink-2);
-}
-
-/* Quick start graphs: Blueprint nodes drawn like the editor's (dark body in both themes), wired top to bottom. */
-.recipe { background: var(--surface-2); border: 1px dashed var(--line); border-radius: var(--r); padding: 12px 14px 14px; margin-bottom: 16px; }
-.recipe-title { font: 600 12px var(--f-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px; }
-.recipe-title span { text-transform: none; letter-spacing: 0; font: 500 14px var(--f-body); color: var(--ink); margin-left: 6px; }
-.recipe p.note { margin: 10px 0 0; font-size: 13.5px; border: none; background: none; padding: 0; }
-.graph { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0; overflow-x: auto; padding-bottom: 4px; }
-.bpn {
-  --pin-exec: #f2f2f2; --pin-string: #ff4fd8; --pin-object: #33b4f2; --pin-int: #2fe0b2; --pin-enum: #1fbba3;
-  flex: none; min-width: 200px; max-width: 100%; background: rgba(16, 17, 19, 0.94); color: #e6e6e6;
-  border: 1px solid #050505; border-radius: 8px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 8px 18px rgba(0, 0, 0, 0.32);
-  overflow: hidden; font: 13px/1.25 var(--f-body);
-}
-.bpn.call { --hc: #2c6db5; } .bpn.pure { --hc: #4b8a2f; } .bpn.event { --hc: #a9271f; }
-.bpn > header {
-  display: flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-bottom: 1px solid rgba(0, 0, 0, 0.7);
-  background: linear-gradient(90deg, var(--hc), color-mix(in srgb, var(--hc) 45%, transparent) 75%, transparent);
-}
-.bpn header .ico { width: 14px; height: 14px; flex: none; color: #fff; }
-.bpn header .t { font: 600 14px var(--f-body); color: #fff; text-shadow: 0 1px 1px #000; white-space: nowrap; }
-.bpn .io { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 0 26px; padding: 7px 0 9px; }
-.bpn .col { display: grid; gap: 6px; align-content: start; min-width: 0; }
-.bpn .col.out { justify-items: end; }
-.bp-pin { display: flex; align-items: center; gap: 6px; padding: 0 10px; white-space: nowrap; }
-.col.out .bp-pin { flex-direction: row-reverse; }
-.pi { flex: none; width: 11px; height: 11px; border: 2px solid var(--c, #a0a6b4); border-radius: 50%; }
-.pi.k-string { --c: var(--pin-string); } .pi.k-object { --c: var(--pin-object); } .pi.k-int { --c: var(--pin-int); } .pi.k-enum { --c: var(--pin-enum); }
-.pi.k-bool { --c: #9b1c1c; } .pi.k-name { --c: #c58bff; } .pi.k-text { --c: #e2739a; } .pi.k-struct { --c: #2f6fd6; }
-.pi.exec { width: 11px; height: 12px; border: 0; border-radius: 0; background: var(--pin-exec); clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%); }
-.lit { font: 11px var(--f-mono); color: #d4d4d4; background: #0a0a0b; border: 1px solid #3b3b3e; border-radius: 3px; padding: 0 5px; }
-.wire { flex: none; display: grid; justify-items: center; gap: 2px; width: 70px; margin: 22px -2px 0; }
-.wire i { display: block; width: 100%; height: 3px; background: var(--pin-exec, #cfd3d9); position: relative; border-radius: 2px; }
-.wire i::after { content: ""; position: absolute; right: -2px; top: -5px; border-left: 9px solid #cfd3d9; border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent; }
-.wire span { font: 500 11px var(--f-mono); color: var(--ink-3); white-space: nowrap; }
-@media (max-width: 560px) {
-  .graph { flex-direction: column; align-items: flex-start; overflow: visible; }
-  .wire { align-self: stretch; width: auto; height: 40px; margin: 0; grid-template-columns: auto auto; justify-content: start; padding-left: 36px; gap: 8px; }
-  .wire i { width: 3px; height: 100%; order: -1; }
-  .wire i::after { right: auto; left: -5px; top: auto; bottom: -2px; border-left: 6.5px solid transparent; border-right: 6.5px solid transparent; border-top: 9px solid #cfd3d9; border-bottom: 0; }
-}
-</style>
 <link rel="stylesheet" href="../assets/plugins.css">
 </head>
 <body class="plugin-page">
@@ -147,242 +44,26 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
       <div class="product-copy">
         <p class="product-name"><img src="../assets/plugins/easy-input-rebind.png" width="48" height="48" alt=""> <span>Easy Input Rebind<small>Player controls</small></span></p>
         <h1 id="product-title">A controls menu.<br>Ready to play.</h1>
-        <p class="product-description">Give players a full keyboard, mouse and gamepad rebinding menu in a single Widget Blueprint. They pick their keys, handle conflicts and keep their settings the next time they play.</p>
+        <p class="product-description">Drop in one Widget Blueprint. Players can rebind keyboard, mouse and gamepad controls, and their changes save automatically.</p>
         <div class="product-actions">
           <a class="button button-primary" href="#setup">Add it to your game <span aria-hidden="true">↓</span></a>
-          <a class="product-link" href="#demo">Try the included demo <span aria-hidden="true">↘</span></a>
+          <a class="product-link" href="docs/">Full documentation <span aria-hidden="true">↗</span></a>
         </div>
         <p class="product-facts">Unreal Engine 5.8 · Windows (Win64) · Enhanced Input</p>
       </div>
       <figure class="rebind-menu-preview">
         <div class="rebind-menu-capture"><img src="controls-menu.png" width="1920" height="1080" alt="The included controls menu in play, with Primary, Secondary and Gamepad columns and a Reset button for each action."></div>
-        <figcaption>The included controls menu, running in Unreal Engine.</figcaption>
       </figure>
     </section>
   </div>
   <div class="product-docs">
-
-  <h2 id="setup">From mapping context to playable menu</h2>
-  <ol class="rebind-steps">
-    <li><strong>Enable Easy Input Rebind</strong><p>Restart the editor and check <strong>Project Settings → Engine → Enhanced Input → Enable User Settings</strong>. It’s on by default.</p></li>
-    <li><strong>Prepare your bindings with a right-click</strong><p>Select your Input Mapping Contexts in the Content Browser, choose <a href="#prepare">Prepare for Rebinding</a> and save. Select your keyboard and gamepad contexts together so matching commands land on the same row.</p></li>
-    <li><strong>Open the ready-made menu</strong><p>From your pause flow, <strong>Create Widget</strong> with <code>WBP_RebindMenu</code>, set <strong>Owning Player</strong> to the local player controller, then <strong>Add to Viewport</strong>. The widget reads your registered bindings.</p></li>
-  </ol>
-  <div class="rebind-benefits">
-    <div><strong>One row per command</strong><p>Give players two keyboard or mouse bindings and a gamepad binding for the same action.</p></div>
-    <div><strong>Players decide what wins</strong><p>When a key is in use, the included dialog offers Replace, Keep Both or Cancel when applicable.</p></div>
-    <div><strong>Choices carry over</strong><p>Changes save automatically, including cleared slots. Reset brings back the developer’s defaults.</p></div>
-  </div>
-  <aside class="rebind-demo" id="demo" aria-labelledby="rebind-demo-title">
-    <h3 id="rebind-demo-title">Try a rebind before touching your project</h3>
-    <p>Enable <strong>Show Plugin Content</strong> in the Content Browser, open <code>Map_EasyInputRebindDemo</code> under <code>EasyInputRebind/Demo/Maps</code>, and press Play. Use the <strong>Open Rebind Menu</strong> action to change a binding or try a conflict.</p>
-  </aside>
-  <nav class="rebind-guide-nav" aria-label="Easy Input Rebind guide">
-    <a href="#prepare">Prepare contexts</a>
-    <a href="#menu">Menu behavior</a>
-    <a href="#customize">Customize</a>
-    <a href="#blueprints">Blueprint examples</a>
-    <a href="#api">API reference</a>
-  </nav>
-
-  <h2>How it works</h2>
-  <p>Easy Input Rebind is a local player subsystem on top of Enhanced Input user settings. It registers the mapping contexts your game activates, lists their commands, and writes the player’s choices to their key profile, which Enhanced Input saves and applies.</p>
-  <ul>
-    <li><strong>Every active context, automatically.</strong> Contexts added through Enhanced Input are registered as they become active. Commands stay editable while their context is inactive, so gameplay keys can be changed from a pause menu.</li>
-    <li><strong>Standard Enhanced Input settings.</strong> The menu edits the commands named by <em>Player Mappable Key Settings</em>. <strong>Prepare for Rebinding</strong> writes the missing ones into your contexts, visibly and once; nothing is copied at runtime. Mappings set to <em>Ignore Settings</em> stay private.</li>
-    <li><strong>Primary, secondary and gamepad keys.</strong> Each command has two keyboard or mouse columns and a gamepad column, a clear button per column and a reset to the default keys. The gamepad column only accepts gamepad buttons, the others only keyboard keys and mouse buttons.</li>
-    <li><strong>One row per command, every device.</strong> An action bound to <span class="mono">F</span> and to the gamepad’s bottom face button is one row: F in Primary, the button in Gamepad. Changing one never touches the other.</li>
-    <li><strong>Conflicts the player decides.</strong> A key already in use opens a dialog: <em>Replace</em>, when available, moves it, <em>Keep both</em> shares it, <em>Cancel</em> leaves everything as it was. Commands that are not player-mappable can share a key but are never silently cleared.</li>
-    <li><strong>Saved and restored.</strong> Changes are saved with the player’s Enhanced Input user settings after each edit and restored at the next launch.</li>
-  </ul>
-  <p>Analog axes (mouse movement, thumbsticks, analog triggers) cannot be captured by pressing a key: they are listed read-only when the player asks for them. Default keys come from the player’s key profile, so a plugin that keeps those defaults on the player’s keyboard layout makes the menu show and restore the adapted keys, with no dependency between the two.</p>
-
-  <h2 id="prepare">Preparing your contexts</h2>
-  <p>Enhanced Input only rebinds and saves a mapping that has <em>Player Mappable Key Settings</em>: their <span class="mono">Name</span> is the command the player’s key is saved under. <strong>Prepare for Rebinding</strong> adds them to the mappings that have none, in the asset, as <em>Override Settings</em> on each mapping:</p>
-  <ul>
-    <li>A mapping with the same effect as a command that already has settings joins it: gamepad <span class="mono">A</span> next to <span class="mono">F</span> becomes the gamepad key of <em>Interact</em>.</li>
-    <li>An action with a single command is named after the action: <span class="mono">IA_Interact</span> &rarr; <span class="mono">Interact</span>.</li>
-    <li>An action with several commands, such as the four directions of a 2D move action, gets one per command, named after its key: <span class="mono">Move_W</span>, shown <em>Move - W</em>. Rename the display names freely (<em>Move - Forward</em>).</li>
-    <li>Separate keyboard and gamepad contexts work the same way: commands already prepared in the project’s other contexts are joined, so gamepad D-pad Up in <span class="mono">IMC_Gamepad</span> becomes the gamepad key of <em>Move - W</em> from <span class="mono">IMC_Keyboard</span>. Select all your contexts and prepare them together: keyboard contexts are prepared first.</li>
-    <li>Settings that have no <span class="mono">Name</span> get one; their display name and category are kept.</li>
-    <li>Existing settings are never changed. The command is undoable with <span class="mono">Ctrl+Z</span>; save the context to keep it.</li>
-  </ul>
-  <p>The console command <span class="mono">EasyInputRebind.PrepareForRebinding</span> does the same for the contexts given as arguments (<span class="mono">/Game/Input/IMC_Default</span>), or for every context under <span class="mono">/Game</span> without arguments. In game, a context with bindings still unprepared logs a warning naming it.</p>
-  <p>Changing a settings <span class="mono">Name</span> later forgets the keys players saved for that command; display names can change at any time.</p>
-  <p>Prepare for Rebinding never renames existing settings, so renaming an input action keeps the old command names. After renaming actions, right-click the contexts &gt; <strong>Regenerate Rebinding Names</strong>: it names every binding’s own settings again from the current action names, as on a fresh context. Names, display names and categories typed on those bindings are replaced and players lose the keys saved for renamed commands, so it asks first; settings on the input actions themselves are kept. Undoable. Console: <span class="mono">EasyInputRebind.RegenerateRebindingNames</span> [context paths].</p>
-
-  <h2 id="menu">The rebind menu</h2>
-  <p><span class="mono">/EasyInputRebind/Widgets/WBP_RebindMenu</span> is a complete controls screen. Open it from your own pause flow:</p>
-  <ul>
-    <li>It lists one row per command, in context priority order, and rebuilds the list when a context is added or removed.</li>
-    <li>The player clicks a key, presses the new key or gamepad button, and the change is applied and saved. <span class="mono">Escape</span> or gamepad <span class="mono">Start</span> cancels a key capture (neither can be bound). Gamepad <span class="mono">X</span> (Face Button Left) clears the focused key.</li>
-    <li>The <strong>Gamepad</strong> column shows buttons without the redundant “Gamepad” prefix (<em>Face Button Bottom</em>, <em>Left Trigger</em>…).</li>
-    <li><em>Show axes (read-only)</em> adds the analog axis bindings to the list.</li>
-    <li><strong>Resume</strong> or <span class="mono">Escape</span> calls <span class="mono">Close Menu</span>: it unpauses the game, hides the cursor, restores game-only input and removes the menu.</li>
-  </ul>
-  <p>The menu exposes these functions to your Blueprints:</p>
-  <table class="fields">
-    <tr><td class="sig">RefreshBindings</td><td class="doc">Rebuilds the rows. Call it after changing contexts from your own code if the menu is open.</td></tr>
-    <tr><td class="sig">SetOptionsContent</td><td class="doc">Places any widget in the menu’s <span class="mono">OptionsSlot</span> named slot, above the list. Use it for extra options, such as a keyboard layout selector.</td></tr>
-    <tr><td class="sig">CloseMenu</td><td class="doc">Closes the menu and returns to the game.</td></tr>
-  </table>
-
-  <h2 id="customize">Restyle or build your own</h2>
-  <p>The three widgets are plain Widget Blueprints with no C++ parent: open them, restyle them, or duplicate them into your project and change anything, layout and logic included. All the rebinding logic lives in the subsystem; widgets call its functions and react to its events.</p>
-  <ul>
-    <li><span class="mono">WBP_RebindRow</span> shows one command. <span class="mono">Setup</span> gives it the command; on Construct it binds <span class="mono">On Bindings Changed</span>, <span class="mono">On Rebind Refused</span> and <span class="mono">On Conflict Resolved</span> to refresh itself, and unbinds them on Destruct. Its key selectors call <span class="mono">Request Rebind</span>; its buttons call <span class="mono">Clear Key</span> and <span class="mono">Reset Command</span>.</li>
-    <li><span class="mono">WBP_RebindConflictDialog</span> shows a conflict. <span class="mono">Show</span> fills it from the request; each button calls <span class="mono">Resolve Conflict</span> with its choice. <span class="mono">Escape</span> or gamepad <span class="mono">B</span> cancels. It closes itself on <span class="mono">On Conflict Resolved</span>.</li>
-    <li><span class="mono">WBP_RebindMenu</span> creates one row per command from <span class="mono">Get Commands</span>, opens the dialog on <span class="mono">On Conflict</span> and shows the reason of <span class="mono">On Rebind Refused</span> in its status line. Closing it cancels an unanswered conflict.</li>
-  </ul>
-  <p>The key selectors allow gamepad keys and use <span class="mono">Escape</span> and gamepad <span class="mono">Start</span> as escape keys, so those two can never be bound. Gamepad <span class="mono">X</span> on a focused selector selects an empty key, which the row turns into <span class="mono">Clear Key</span>.</p>
-
-  <h2 id="blueprints">Blueprint examples</h2>
-
-  <div class="recipe">
-    <p class="recipe-title">Quick start<span>Open the menu from a pause key</span></p>
-    <div class="graph">
-      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">IA_Pause</span></header>
-        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span>Started</span></div></div></div>
-      </div>
-      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
-      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Create Widget</span></header>
-        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-object"></i><span>Class</span><span class="lit">WBP_RebindMenu</span></div><div class="bp-pin"><i class="pi k-object"></i><span>Owning Player</span></div></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-object"></i><span>Return Value</span></div></div></div>
-      </div>
-      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
-      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Add to Viewport</span></header>
-        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-object"></i><span>Target</span></div></div><div class="col out"></div></div>
-      </div>
-    </div>
-    <p class="note">Then pause the game, show the mouse cursor and set the input mode to UI. <span class="mono">Close Menu</span> undoes all three.</p>
-  </div>
-
-  <div class="recipe">
-    <p class="recipe-title">Custom UI<span>Ask for a key, answer conflicts</span></p>
-    <div class="graph">
-      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Request Rebind</span></header>
-        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-object"></i><span>Target</span><span class="lit">Easy Input Rebind Subsystem</span></div><div class="bp-pin"><i class="pi k-name"></i><span>Command</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Slot</span><span class="lit">Primary</span></div><div class="bp-pin"><i class="pi k-struct"></i><span>Key</span></div></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Return Value</span></div></div></div>
-      </div>
-    </div>
-    <div class="graph">
-      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">On Conflict</span></header>
-        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-struct"></i><span>Request</span></div></div></div>
-      </div>
-      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
-      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Show your dialog</span></header>
-        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-text"></i><span>Message</span></div><div class="bp-pin"><i class="pi k-bool"></i><span>Can Replace</span></div></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div></div></div>
-      </div>
-    </div>
-    <div class="graph">
-      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">Your Replace button</span></header>
-        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span>Clicked</span></div></div></div>
-      </div>
-      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
-      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Resolve Conflict</span></header>
-        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-object"></i><span>Target</span><span class="lit">Easy Input Rebind Subsystem</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Choice</span><span class="lit">Replace</span></div></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-bool"></i><span>Return Value</span></div></div></div>
-      </div>
-    </div>
-    <p class="note">A free key is applied at once and fires <span class="mono">On Key Changed</span>. A used key fires <span class="mono">On Conflict</span> and waits: answer with <span class="mono">Resolve Conflict</span> (<span class="mono">Replace</span> only when <span class="mono">Can Replace</span> is true). A key that cannot go in the column fires <span class="mono">On Rebind Refused</span> with a reason. Get the subsystem with <span class="mono">Get EasyInputRebindSubsystem</span> from any widget.</p>
-  </div>
-
-  <h2 id="api">API reference</h2>
-
-  <div class="card">
-    <header><span class="name">UEasyInputRebindSubsystem</span><span class="kind">Local Player Subsystem</span></header>
-    <div class="body">
-      <table class="fields">
-        <tr><td class="sig">RequestRebind</td><td class="doc">Asks to give a key to a command column. Returns <span class="mono">Changed</span> (applied, <span class="mono">On Key Changed</span>), <span class="mono">Unchanged</span> (no key, or already this key), <span class="mono">Conflict</span> (used by other commands, <span class="mono">On Conflict</span>, waits for <span class="mono">Resolve Conflict</span>) or <span class="mono">Refused</span> (<span class="mono">On Rebind Refused</span>). A new request cancels an unanswered one.</td></tr>
-        <tr><td class="sig">ResolveConflict</td><td class="doc">Answers the pending conflict with <span class="mono">Cancel</span>, <span class="mono">Keep Both</span> or <span class="mono">Replace</span>. Fires <span class="mono">On Conflict Resolved</span>, then <span class="mono">On Key Changed</span> for every column changed. False when nothing is pending or the change failed.</td></tr>
-        <tr><td class="sig pure">GetPendingConflict</td><td class="doc">Pure · the conflict waiting for an answer, if any.</td></tr>
-        <tr><td class="sig">ClearKey</td><td class="doc">Removes the key of one column.</td></tr>
-        <tr><td class="sig">ResetKey / ResetCommand / ResetAll</td><td class="doc">Restores one column, every key of a command (keyboard, mouse and gamepad), or every command, to the defaults.</td></tr>
-        <tr><td class="sig pure">GetCommands</td><td class="doc">Pure · the commands to list: active contexts by priority, then, with <span class="mono">Include Inactive</span>, the other registered contexts. <span class="mono">Include Read Only</span> adds analog axis commands.</td></tr>
-        <tr><td class="sig pure">GetKey</td><td class="doc">Pure · the current key of a command column (<span class="mono">Primary</span>, <span class="mono">Secondary</span> or <span class="mono">Gamepad</span>), or an invalid key.</td></tr>
-        <tr><td class="sig pure">GetCommandDisplayName / GetCommandCategory</td><td class="doc">Pure · the name and category to show, from the command’s Player Mappable Key Settings. Commands generated at runtime by <em>Auto Prepare Player Mappings</em> from one action split by direction also show their default key, such as <span class="mono">Move / W</span>.</td></tr>
-        <tr><td class="sig pure">CanEditCommand</td><td class="doc">Pure · true when the player can rebind the command: it has keys and none of them is an analog axis.</td></tr>
-        <tr><td class="sig pure">IsCommandCustomized</td><td class="doc">Pure · true when the player changed at least one key of the command.</td></tr>
-        <tr><td class="sig pure">GetConflicts</td><td class="doc">Pure · the commands already using a key, without changing anything.</td></tr>
-        <tr><td class="sig pure">IsKeyAllowedInSlot</td><td class="doc">Pure · true when a key fits a column: keyboard keys and mouse buttons for Primary and Secondary, gamepad buttons for Gamepad.</td></tr>
-        <tr><td class="sig pure">GetKeyDisplayName</td><td class="doc">Pure · a key’s name to show; <span class="mono">Short</span> drops the “Gamepad” prefix (<em>Face Button Bottom</em>).</td></tr>
-        <tr><td class="sig pure">GetRebindUserSettings</td><td class="doc">Pure · the player’s Enhanced Input user settings, to save or read profiles yourself.</td></tr>
-        <tr><td class="sig">bSaveOnChange</td><td class="doc">Save the player’s settings asynchronously after each change. On by default. User settings are notified before serialization, including after a Replace transaction.</td></tr>
-        <tr><td class="sig event">OnKeyChanged</td><td class="doc">Command, Slot, New Key · a column has a new key: rebound, cleared, reset, or cleared by a <span class="mono">Replace</span>. New Key is invalid when cleared.</td></tr>
-        <tr><td class="sig event">OnConflict</td><td class="doc">Request · the key is used by other commands. <span class="mono">Request</span> holds the command, column, key, the conflicts, a ready-made <span class="mono">Message</span> and <span class="mono">Can Replace</span>.</td></tr>
-        <tr><td class="sig event">OnConflictResolved</td><td class="doc">Request, Choice · the pending conflict was answered, or cancelled by a new request.</td></tr>
-        <tr><td class="sig event">OnRebindRefused</td><td class="doc">Command, Slot, Key, Reason · a change was refused or failed, with a readable reason.</td></tr>
-        <tr><td class="sig event">OnCommandReset</td><td class="doc">Command · a command was reset to its defaults; None after <span class="mono">Reset All</span>.</td></tr>
-        <tr><td class="sig event">OnBindingsChanged</td><td class="doc">Any change of the player’s bindings, including context changes and other systems: refresh a whole menu here.</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <div class="card">
-    <header><span class="name">EEasyInputRebindSlot</span><span class="kind">Enum</span></header>
-    <div class="body">
-      <table class="fields">
-        <tr><td class="sig">Primary</td><td class="doc">First keyboard key or mouse button of the command.</td></tr>
-        <tr><td class="sig">Secondary</td><td class="doc">Second keyboard key or mouse button.</td></tr>
-        <tr><td class="sig">Gamepad</td><td class="doc">Gamepad button. Columns are found by device, so keyboard and gamepad keys of one command never overwrite each other.</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <div class="card">
-    <header><span class="name">EEasyInputRebindConflictPolicy</span><span class="kind">Enum</span></header>
-    <div class="body">
-      <table class="fields">
-        <tr><td class="sig">Cancel</td><td class="doc">Change nothing.</td></tr>
-        <tr><td class="sig">KeepBoth</td><td class="doc">Assign the key and keep it on the other commands too.</td></tr>
-        <tr><td class="sig">Replace</td><td class="doc">Assign the key and clear it from the other commands. Fails when one of them cannot be changed.</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <div class="card">
-    <header><span class="name">FEasyInputRebindRequest</span><span class="kind">Struct</span></header>
-    <div class="body">
-      <table class="fields">
-        <tr><td class="sig">Command / Slot / Key</td><td class="doc">The change that was asked.</td></tr>
-        <tr><td class="sig">Conflicts</td><td class="doc">The commands already using the key (<span class="mono">FEasyInputRebindConflict</span>).</td></tr>
-        <tr><td class="sig">Message</td><td class="doc">Ready-made text for a dialog: the key, the commands using it and the choices.</td></tr>
-        <tr><td class="sig">bCanReplace</td><td class="doc">False when a conflicting binding cannot be changed: only Keep Both or Cancel are possible.</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <div class="card">
-    <header><span class="name">FEasyInputRebindConflict</span><span class="kind">Struct</span></header>
-    <div class="body">
-      <table class="fields">
-        <tr><td class="sig">Command</td><td class="doc">The command that already uses the key; None for a binding that is not player-mappable.</td></tr>
-        <tr><td class="sig">Slot</td><td class="doc">The column that holds it.</td></tr>
-        <tr><td class="sig">DisplayName</td><td class="doc">The name to show for that command.</td></tr>
-        <tr><td class="sig">bCanReplace</td><td class="doc">False for bindings that are not player-mappable: they can share the key but are never cleared.</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <div class="card">
-    <header><span class="name">UEasyInputRebindSettings</span><span class="kind">Project Settings &rarr; Plugins &rarr; Easy Input Rebind</span></header>
-    <div class="body">
-      <table class="fields">
-        <tr><td class="sig">Auto Register Player Mappable Contexts</td><td class="doc">Register every active context that contains player-mappable bindings with the player’s user settings. On by default.</td></tr>
-        <tr><td class="sig">Auto Prepare Player Mappings</td><td class="doc">Prototyping fallback: give unprepared mappings a command at runtime, on a transient copy of the context, with generated names (<span class="mono">EIR_&lt;Action&gt;_&lt;hash&gt;</span>). Off by default; prefer <a href="#prepare">Prepare for Rebinding</a>.</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <h2 id="notes">Notes</h2>
-  <ul>
-    <li>With <em>Auto Prepare Player Mappings</em>, generated names change when the context, the action or the modifiers change, and the keys saved under the old name are lost. Prepare the contexts before shipping.</li>
-    <li>Commands with a display name set in their player-mappable settings show that name; others show the input action name (<span class="mono">IA_MoveForward</span> &rarr; <em>Move Forward</em>).</li>
-    <li>Unreal Engine 5.8, tested on Windows (Win64).</li>
-    <li>Input-mode queries and native key-profile restrictions determine the active command list. <span class="mono">Include Inactive</span> also lists other registered commands. Conflict checks respect which contexts can currently be active together.</li>
-    <li>Keyboard and gamepad contexts can be separate. Registration and reload retain customized or cleared columns. Editing a prepared context updates defaults and metadata while preserving player choices under stable mapping names.</li>
-    <li>Optional <a href="../keyboardautolayout/">Keyboard Auto Layout</a> integration: developer defaults follow the current layout. A player’s chosen key keeps its label even if it matches the current default. <strong>Reset</strong> restores the layout-aware default. Cleared slots stay cleared; mouse, gamepad and excluded bindings stay literal.</li>
-    <li>Without Keyboard Auto Layout, keys stay literal. Picking the developer’s current default is treated as a reset.</li>
-    <li>If the keyboard layout changes during a conflict prompt, the pending choice is cancelled. Choose the key again on the current layout.</li>
-  </ul>
-
+    <h2 id="setup">Add it to your game</h2>
+    <ol class="rebind-steps">
+      <li><strong>Enable the plugin</strong><p>Restart Unreal and keep Enhanced Input User Settings enabled.</p></li>
+      <li><strong>Prepare your bindings</strong><p>Right-click your mapping contexts, choose <strong>Prepare for Rebinding</strong> and save.</p></li>
+      <li><strong>Open the menu</strong><p>Add <code>WBP_RebindMenu</code> to the local player’s viewport from your pause flow.</p></li>
+    </ol>
+    <p id="demo"><strong>Try the demo.</strong> Show Plugin Content, open <code>Map_EasyInputRebindDemo</code> and press Play.</p>
   </div>
 </main>
 <div class="page-shell product-footer">

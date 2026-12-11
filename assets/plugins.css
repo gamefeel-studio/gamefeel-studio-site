@@ -140,7 +140,7 @@
 .rebind-menu-preview { min-width: 0; margin: 0; }
 .rebind-menu-capture { position: relative; overflow: hidden; aspect-ratio: 998 / 539; border: 1px solid var(--card-line); border-radius: 12px; background: #222b36; }
 .rebind-menu-capture img { position: absolute; top: -42.7%; left: -85.2%; width: 192.4%; height: auto; max-width: none; }
-.rebind-menu-preview figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.rebind-doc-title { font: 800 clamp(30px, 5vw, 48px)/1.1 var(--display); letter-spacing: -.045em; }
 .rebind-steps, .rebind-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; }
 .rebind-steps { list-style: none; counter-reset: rebind-step; }
 .rebind-steps li, .rebind-benefits > div { margin: 0; padding: 16px; border: 1px solid var(--card-line); border-radius: var(--r); background: var(--card); }
