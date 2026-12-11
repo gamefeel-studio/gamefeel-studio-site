@@ -25,9 +25,9 @@ try {
   mkdirSync(release);
   execFileSync('git', ['archive', '--format=tar', '-o', source, commit], { cwd: repo });
   execFileSync('tar', ['-xf', source, '-C', release]);
-  const pages = ['index.html', 'fireplay/index.html', 'fireplay/docs/index.html', 'keyboardautolayout/index.html', 'easyinputrebind/index.html', 'easyinputrebind/docs/index.html'];
+  const pages = ['index.html', 'fireplay/index.html', 'fireplay/docs/index.html', 'keyboardautolayout/index.html', 'keyboardautolayout/docs/index.html', 'easyinputrebind/index.html', 'easyinputrebind/docs/index.html'];
   const versionedAssets = new Map(
-    ['assets/home.css', 'assets/plugins.css', 'assets/theme.js', 'assets/intro.js', 'assets/brand/gamefeel-logo.svg'].map(asset => {
+    ['assets/home.css', 'assets/plugins.css', 'assets/keyboard-layout.css', 'assets/theme.js', 'assets/intro.js', 'assets/brand/gamefeel-logo.svg'].map(asset => {
       const file = join(release, asset);
       const hash = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 12);
       const versioned = asset.replace(/\.(css|js|svg)$/, `.${hash}.$1`);

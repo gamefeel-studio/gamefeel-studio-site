@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14181e">
+<script src="../../assets/theme.js"></script>
+<title>Keyboard Auto Layout Documentation | GameFeel Studio</title>
+<meta name="description" content="Unreal Engine plugin: Enhanced Input keyboard bindings follow every player's keyboard by physical key position. WASD becomes ZQSD on AZERTY and stays WASD on Russian or Japanese keyboards. Choose your authoring layout once, then let Windows keyboard layouts adapt automatically.">
+<link rel="canonical" href="https://gamefeelstudio.com/keyboardautolayout/docs/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@500;600;650;700;750;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/home.css">
+<link rel="stylesheet" href="../../assets/keyboard-layout.css">
+<link rel="stylesheet" href="../../assets/plugins.css">
+</head>
+<body class="plugin-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="../../" aria-label="GameFeel Studio home"><svg class="brand-logo" viewBox="-0.7120 3.8050 215.9120 87.2850" width="215.91" height="87.28" aria-hidden="true"><use href="../../assets/brand/gamefeel-logo.svg#logo"></use></svg></a>
+      <nav aria-label="Main navigation">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden>
+          <svg class="theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5a8.6 8.6 0 1 0 9.6 9.6Z"/></svg>
+          <svg class="theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="plugins-nav" href="../../#plugins">Our plugins</a><a class="contact-link" href="../">Plugin overview <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+  </div>
+<main id="main">
+  <div class="product-docs">
+  <h1 class="plugin-doc-title">Keyboard Auto Layout Documentation</h1>
+  <p><a href="../#setup">Quick setup</a> · <a href="../#layouts">Keyboard demo</a> · <a href="#recipes">Blueprint examples</a> · <a href="#api">API reference</a></p>
+  <p>Reopen the setup window from <strong>Tools → Keyboard Auto Layout Setup</strong>. The same options are available in <strong>Project Settings → Plugins → Keyboard Auto Layout</strong>.</p>
+  <h2 id="features">Why it just works</h2>
+  <div class="features">
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Automatic after setup</strong><p>Enhanced Input contexts follow the keyboard at runtime. No Blueprint or C++ wiring is required.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>Every layout</strong><p>Uses the exact Windows layout: regional variants, Colemak, Bépo, Turkish F, Russian, Japanese…</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><strong>Live switching</strong><p>Win+Space or Alt+Shift mid-game? Bindings update on the next frame, with no polling.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>Assets untouched</strong><p>Your Input Mapping Contexts are never modified: Enhanced Input gets an adapted copy.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>Players stay in control</strong><p>Rebinding menus show the adapted defaults, and a key the player chose keeps its letter wherever the layout can produce it.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 15V9h3a2 2 0 010 4H8" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>The right key in prompts</strong><p>“Press Z to move forward” on AZERTY, from one Blueprint node.</p></div>
+  </div>
+  <p class="small">Mouse, gamepad, Space, arrows and F-keys keep their keys: they sit in the same place on every keyboard.</p>
+
+  <h2 id="recipes">Go further (optional)</h2>
+  <div class="recipe">
+    <p class="recipe-title">Recipe<span>Key prompt that follows the layout</span></p>
+    <div class="graph">
+      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">On Effective Keyboard Mappings Changed</span></header>
+        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div></div></div>
+      </div>
+      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
+      <div class="bpn pure"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><text x="3" y="13" font-size="13" font-style="italic" font-family="Georgia,serif" fill="currentColor">f</text></svg><span class="t">Get Effective Key For Action</span></header>
+        <div class="io"><div class="col"><div class="bp-pin"><i class="pi k-object"></i><span>Action</span><span class="lit">IA_Interact</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Keyboard Only</span><span class="lit">true</span></div></div><div class="col out"><div class="bp-pin"><i class="pi k-object"></i><span>Return Value</span></div></div></div>
+      </div>
+    </div>
+    <p class="note">Bind the event on the owning player’s <span class="mono">Keyboard Auto Layout Input Subsystem</span> (<span class="mono">Get Owning Local Player &rarr; Get Subsystem</span>), then set your text with <span class="mono">Get Key Display Name</span>.</p>
+  </div>
+  <div class="recipe">
+    <p class="recipe-title">Recipe<span>Force a layout from an options menu</span></p>
+    <div class="graph">
+      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">On Selection Changed</span></header>
+        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div></div></div>
+      </div>
+      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
+      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Set Layout Override</span></header>
+        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-object"></i><span>Target</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Family</span><span class="lit">AZERTY</span></div><div class="bp-pin"><i class="pi k-enum"></i><span>Save</span><span class="lit">true</span></div></div><div class="col out"></div></div>
+      </div>
+    </div>
+    <p class="note"><span class="mono">Target</span>: <span class="mono">Get Keyboard Auto Layout Subsystem</span>. Pass <span class="mono">Unknown</span> to follow Windows again.</p>
+  </div>
+  <div class="recipe">
+    <p class="recipe-title">Recipe<span>React to a layout change</span></p>
+    <div class="graph">
+      <div class="bpn event"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="currentColor"/></svg><span class="t">On Keyboard Layout Changed</span></header>
+        <div class="io"><div class="col"></div><div class="col out"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-enum"></i><span>New Layout Family</span></div></div></div>
+      </div>
+      <div class="wire" aria-hidden="true"><span>then</span><i></i></div>
+      <div class="bpn call"><header><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg><span class="t">Print String</span></header>
+        <div class="io"><div class="col"><div class="bp-pin"><i class="pi exec"></i><span></span></div><div class="bp-pin"><i class="pi k-string"></i><span>In String</span><span class="lit">New Layout Family</span></div></div><div class="col out"></div></div>
+      </div>
+    </div>
+    <p class="note">Bind this event on <span class="mono">Get Keyboard Auto Layout Subsystem</span>.</p>
+  </div>
+  <p class="small"><strong>Keep literal shortcuts</strong>, such as M for the map: add the action to <strong>Actions Without Auto Remapping</strong>, or a whole context to <strong>Contexts Without Auto Remapping</strong>.</p>
+
+  <details class="ref">
+    <summary id="api">API reference</summary>
+  <div class="card">
+    <header><span class="name">UKeyboardAutoLayoutSubsystem</span><span class="kind">Engine Subsystem</span></header>
+    <div class="body">
+      <table class="fields">
+        <tr><td class="sig event">OnKeyboardLayoutChanged</td><td class="doc">Broadcasts the effective layout family when it changes.</td></tr>
+        <tr><td class="sig pure">GetLayoutFamily</td><td class="doc">Pure · the effective family: the override when set, otherwise the detected one.</td></tr>
+        <tr><td class="sig pure">GetDetectedLayoutFamily</td><td class="doc">Pure · the family detected from Windows, ignoring the override.</td></tr>
+        <tr><td class="sig">SetLayoutOverride</td><td class="doc">Forces a family for players whose keyboard differs from the Windows layout. <span class="mono">Unknown</span> follows Windows again. <span class="mono">Save</span> stores the choice in GameUserSettings. Turkish F can only be detected: forcing it is ignored with a warning.</td></tr>
+        <tr><td class="sig pure">GetLayoutOverride</td><td class="doc">Pure · the forced family, or <span class="mono">Unknown</span> when following Windows.</td></tr>
+        <tr><td class="sig event">OnKeyboardLayoutIdChanged</td><td class="doc"><em>C++ only</em> · broadcasts whenever the effective Windows layout changes, including between variants of the same family.</td></tr>
+        <tr><td class="sig">GetLayoutId</td><td class="doc"><em>C++ only</em> · the raw Windows layout id (8 hex digits). Empty when an override selects another family.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <header><span class="name">UKeyboardAutoLayoutInputSubsystem</span><span class="kind">Local Player Subsystem</span></header>
+    <div class="body">
+      <table class="fields">
+        <tr><td class="sig pure">GetEffectiveKeyForAction</td><td class="doc">Pure · the first key mapped to an action for this player after adaptation and rebinding. <span class="mono">Keyboard Only</span> (default on) ignores mouse and gamepad keys. Invalid when nothing matches.</td></tr>
+        <tr><td class="sig event">OnEffectiveKeyboardMappingsChanged</td><td class="doc">Fires after Enhanced Input rebuilds the player’s mappings: layout change, context change or rebinding.</td></tr>
+        <tr><td class="sig pure">GetEffectiveMappingsForAction</td><td class="doc">Every applied mapping for one action, in context priority order. Useful for showing all four directions of a 2D movement action.</td></tr>
+        <tr><td class="sig pure">GetAllEffectiveMappings</td><td class="doc">Every applied mapping from active contexts, in priority order. Both list nodes include action, key, mappable name and display details, modifiers and triggers. They skip empty placeholders and can optionally filter to keyboard keys.</td></tr>
+        <tr><td class="sig pure">GetEffectiveMappingContext</td><td class="doc">The retained context after layout translation for this local player, or the supplied source if none is cached. With Easy Input Rebind, rebindable entries can be empty placeholders. Use the applied-mapping nodes above for prompts and controls lists.</td></tr>
+        <tr><td class="sig pure">GetEffectiveMappingKey</td><td class="doc">Translates one authored key using its context and action, including when that context is temporarily inactive. For the player’s final binding, read the applied mappings instead.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <header><span class="name">EKeyboardLayoutFamily</span><span class="kind">Enum</span></header>
+    <div class="body">
+      <table class="fields">
+        <tr><td class="sig">QWERTY</td><td class="doc">US and most Latin layouts. Non-Latin layouts (Russian, Japanese…) keep the Latin letters on the QWERTY keys and are reported as QWERTY. Other rearrangements (Colemak, Bépo…) are reported as QWERTY too; their keys still come from the exact Windows layout.</td></tr>
+        <tr><td class="sig">AZERTY</td><td class="doc">France, Belgium, Luxembourg, Monaco.</td></tr>
+        <tr><td class="sig">QWERTZ</td><td class="doc">German-speaking layouts, Swiss French, Czech, Slovak, Hungarian.</td></tr>
+        <tr><td class="sig">Dvorak</td><td class="doc">US-Dvorak and its one-handed variants.</td></tr>
+        <tr><td class="sig">TurkishF</td><td class="doc">Turkish F. Translated with the exact Windows layout; not available as an override.</td></tr>
+        <tr><td class="sig">Unknown</td><td class="doc">No layout detected. As an override value: follow Windows.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <header><span class="name">UKeyboardAutoLayoutSettings</span><span class="kind">Project Settings &rarr; Plugins &rarr; Keyboard Auto Layout</span></header>
+    <div class="body">
+      <table class="fields">
+        <tr><td class="sig">Base Layout</td><td class="doc">The layout your mapping contexts were authored for: QWERTY (default), AZERTY, QWERTZ or Dvorak.</td></tr>
+        <tr><td class="sig">Contexts Without Auto Remapping</td><td class="doc">Contexts that keep their authored keys.</td></tr>
+        <tr><td class="sig">Actions Without Auto Remapping</td><td class="doc">Actions that keep their authored keys in every context.</td></tr>
+      </table>
+    </div>
+  </div>
+  </details>
+
+  <h2 id="notes">Good to know</h2>
+  <ul class="small">
+    <li>Windows only (Win64): detection uses the Windows keyboard layout. Dedicated servers skip it.</li>
+    <li>Uses Enhanced Input user settings for player bindings. Automatic defaults follow the keyboard layout. Customized keys keep their label, falling back to the same physical position if the current layout cannot produce that key.</li>
+    <li>Optional <a href="/easyinputrebind/">Easy Input Rebind</a> integration: prepare contexts and use the menu as usual. Each plugin also works independently. Choosing a key keeps it as the player’s choice, even if it matches the current default. Reset restores the default on the current layout, and cleared slots stay cleared.</li>
+    <li>Explicit choices equal to an authored or adapted default are saved as <code>KeyboardAutoLayout_Explicit_&lt;Key&gt;</code>. Earlier <code>KeyboardAutoLayout_Physical_</code> aliases migrate on load. Keep Keyboard Auto Layout enabled in released games that use these saved bindings.</li>
+    <li>Context edits refresh runtime copies while preserving the original input actions. Changes to key settings, modifiers, triggers and input-mode queries are included.</li>
+    <li>The first-run setup window lives in an editor-only module: none of it ships in your game.</li>
+  </ul>
+
+  </div>
+</main>
+<div class="page-shell product-footer">
+    <footer class="site-footer">
+      <span class="footer-brand" role="img" aria-label="GameFeel Studio"><svg class="brand-logo" viewBox="-0.7120 3.8050 215.9120 87.2850" width="215.91" height="87.28" aria-hidden="true"><use href="../../assets/brand/gamefeel-logo.svg#logo"></use></svg></span>
+      <p>Independent plugins for Unreal Engine.</p><a href="mailto:contact@gamefeelstudio.com">contact@gamefeelstudio.com</a>
+      <small>© GameFeel Studio. Not affiliated with Epic Games or Google. All trademarks belong to their respective owners.</small>
+    </footer>
+</div>
+</body>
+</html>
