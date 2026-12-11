@@ -146,25 +146,44 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
     <section class="product-intro" aria-labelledby="product-title">
       <div class="product-copy">
         <p class="product-name"><img src="../assets/plugins/easy-input-rebind.png" width="48" height="48" alt=""> <span>Easy Input Rebind<small>Player controls</small></span></p>
-        <h1 id="product-title">Drop in a menu.<br>Let players take over.</h1>
-        <p class="product-description">Prepare your mapping contexts with a right-click, then open the included controls widget. Players can rebind keys and buttons, resolve conflicts and pick up next time with their settings already saved.</p>
+        <h1 id="product-title">A controls menu.<br>Ready to play.</h1>
+        <p class="product-description">Give players a full keyboard, mouse and gamepad rebinding menu in a single Widget Blueprint. They pick their keys, handle conflicts and keep their settings the next time they play.</p>
         <div class="product-actions">
-          <a class="button button-primary" href="#setup">Set up the menu <span aria-hidden="true">↓</span></a>
-          <a class="product-link" href="#menu">Explore the controls menu <span aria-hidden="true">↘</span></a>
+          <a class="button button-primary" href="#setup">Add it to your game <span aria-hidden="true">↓</span></a>
+          <a class="product-link" href="#demo">Try the included demo <span aria-hidden="true">↘</span></a>
         </div>
-        <p class="product-facts">Unreal Engine 5.8 · Enhanced Input · Blueprint and C++</p>
+        <p class="product-facts">Unreal Engine 5.8 · Windows (Win64) · Enhanced Input</p>
       </div>
-      <div class="product-preview">
-        <h2>One command, all devices</h2>
-        <dl>
-          <div><dt>Interact</dt><dd>F · Gamepad A</dd></div>
-          <div><dt>Jump</dt><dd>Space · Gamepad X</dd></div>
-          <div><dt>Player settings</dt><dd>Saved automatically</dd></div>
-        </dl>
-      </div>
+      <figure class="rebind-menu-preview">
+        <div class="rebind-menu-capture"><img src="controls-menu.png" width="1920" height="1080" alt="The included controls menu in play, with Primary, Secondary and Gamepad columns and a Reset button for each action."></div>
+        <figcaption>The included controls menu, running in Unreal Engine.</figcaption>
+      </figure>
     </section>
   </div>
   <div class="product-docs">
+
+  <h2 id="setup">From mapping context to playable menu</h2>
+  <ol class="rebind-steps">
+    <li><strong>Enable Easy Input Rebind</strong><p>Restart the editor and check <strong>Project Settings → Engine → Enhanced Input → Enable User Settings</strong>. It’s on by default.</p></li>
+    <li><strong>Prepare your bindings with a right-click</strong><p>Select your Input Mapping Contexts in the Content Browser, choose <a href="#prepare">Prepare for Rebinding</a> and save. Select your keyboard and gamepad contexts together so matching commands land on the same row.</p></li>
+    <li><strong>Open the ready-made menu</strong><p>From your pause flow, <strong>Create Widget</strong> with <code>WBP_RebindMenu</code>, set <strong>Owning Player</strong> to the local player controller, then <strong>Add to Viewport</strong>. The widget reads your registered bindings.</p></li>
+  </ol>
+  <div class="rebind-benefits">
+    <div><strong>One row per command</strong><p>Give players two keyboard or mouse bindings and a gamepad binding for the same action.</p></div>
+    <div><strong>Players decide what wins</strong><p>When a key is in use, the included dialog offers Replace, Keep Both or Cancel when applicable.</p></div>
+    <div><strong>Choices carry over</strong><p>Changes save automatically, including cleared slots. Reset brings back the developer’s defaults.</p></div>
+  </div>
+  <aside class="rebind-demo" id="demo" aria-labelledby="rebind-demo-title">
+    <h3 id="rebind-demo-title">Try a rebind before touching your project</h3>
+    <p>Enable <strong>Show Plugin Content</strong> in the Content Browser, open <code>Map_EasyInputRebindDemo</code> under <code>EasyInputRebind/Demo/Maps</code>, and press Play. Use the <strong>Open Rebind Menu</strong> action to change a binding or try a conflict.</p>
+  </aside>
+  <nav class="rebind-guide-nav" aria-label="Easy Input Rebind guide">
+    <a href="#prepare">Prepare contexts</a>
+    <a href="#menu">Menu behavior</a>
+    <a href="#customize">Customize</a>
+    <a href="#blueprints">Blueprint examples</a>
+    <a href="#api">API reference</a>
+  </nav>
 
   <h2>How it works</h2>
   <p>Easy Input Rebind is a local player subsystem on top of Enhanced Input user settings. It registers the mapping contexts your game activates, lists their commands, and writes the player’s choices to their key profile, which Enhanced Input saves and applies.</p>
@@ -173,18 +192,10 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
     <li><strong>Standard Enhanced Input settings.</strong> The menu edits the commands named by <em>Player Mappable Key Settings</em>. <strong>Prepare for Rebinding</strong> writes the missing ones into your contexts, visibly and once; nothing is copied at runtime. Mappings set to <em>Ignore Settings</em> stay private.</li>
     <li><strong>Primary, secondary and gamepad keys.</strong> Each command has two keyboard or mouse columns and a gamepad column, a clear button per column and a reset to the default keys. The gamepad column only accepts gamepad buttons, the others only keyboard keys and mouse buttons.</li>
     <li><strong>One row per command, every device.</strong> An action bound to <span class="mono">F</span> and to the gamepad’s bottom face button is one row: F in Primary, the button in Gamepad. Changing one never touches the other.</li>
-    <li><strong>Conflicts the player decides.</strong> A key already in use opens a dialog: <em>Replace</em> moves it, <em>Keep both</em> shares it, <em>Cancel</em> leaves everything as it was. Commands that are not player-mappable can share a key but are never silently cleared.</li>
+    <li><strong>Conflicts the player decides.</strong> A key already in use opens a dialog: <em>Replace</em>, when available, moves it, <em>Keep both</em> shares it, <em>Cancel</em> leaves everything as it was. Commands that are not player-mappable can share a key but are never silently cleared.</li>
     <li><strong>Saved and restored.</strong> Changes are saved with the player’s Enhanced Input user settings after each edit and restored at the next launch.</li>
   </ul>
   <p>Analog axes (mouse movement, thumbsticks, analog triggers) cannot be captured by pressing a key: they are listed read-only when the player asks for them. Default keys come from the player’s key profile, so a plugin that keeps those defaults on the player’s keyboard layout makes the menu show and restore the adapted keys, with no dependency between the two.</p>
-
-  <h2 id="setup">Setup</h2>
-  <ol>
-    <li>Enable <strong>Easy Input Rebind</strong> and restart the editor.</li>
-    <li>Check that <strong>Project Settings &rarr; Engine &rarr; Enhanced Input &rarr; Enable User Settings</strong> is on (it is by default).</li>
-    <li>Right-click each Input Mapping Context in the Content Browser &rarr; <strong>Prepare for Rebinding</strong>, then save it (see <a href="#prepare">Preparing your contexts</a>). Contexts that already have Player Mappable Key Settings on every binding need nothing.</li>
-    <li>Open the menu from your game: <span class="mono">Create Widget</span> with class <span class="mono">WBP_RebindMenu</span> and <span class="mono">Owning Player</span> set to your player controller, then <span class="mono">Add to Viewport</span>.</li>
-  </ol>
 
   <h2 id="prepare">Preparing your contexts</h2>
   <p>Enhanced Input only rebinds and saves a mapping that has <em>Player Mappable Key Settings</em>: their <span class="mono">Name</span> is the command the player’s key is saved under. <strong>Prepare for Rebinding</strong> adds them to the mappings that have none, in the asset, as <em>Override Settings</em> on each mapping:</p>
@@ -225,7 +236,7 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
   </ul>
   <p>The key selectors allow gamepad keys and use <span class="mono">Escape</span> and gamepad <span class="mono">Start</span> as escape keys, so those two can never be bound. Gamepad <span class="mono">X</span> on a focused selector selects an empty key, which the row turns into <span class="mono">Clear Key</span>.</p>
 
-  <h2>Blueprint examples</h2>
+  <h2 id="blueprints">Blueprint examples</h2>
 
   <div class="recipe">
     <p class="recipe-title">Quick start<span>Open the menu from a pause key</span></p>
@@ -273,7 +284,7 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
     <p class="note">A free key is applied at once and fires <span class="mono">On Key Changed</span>. A used key fires <span class="mono">On Conflict</span> and waits: answer with <span class="mono">Resolve Conflict</span> (<span class="mono">Replace</span> only when <span class="mono">Can Replace</span> is true). A key that cannot go in the column fires <span class="mono">On Rebind Refused</span> with a reason. Get the subsystem with <span class="mono">Get EasyInputRebindSubsystem</span> from any widget.</p>
   </div>
 
-  <h2>API reference</h2>
+  <h2 id="api">API reference</h2>
 
   <div class="card">
     <header><span class="name">UEasyInputRebindSubsystem</span><span class="kind">Local Player Subsystem</span></header>
@@ -364,10 +375,12 @@ footer { margin-top: 56px; color: var(--ink-3); font-size: 13px; }
   <ul>
     <li>With <em>Auto Prepare Player Mappings</em>, generated names change when the context, the action or the modifiers change, and the keys saved under the old name are lost. Prepare the contexts before shipping.</li>
     <li>Commands with a display name set in their player-mappable settings show that name; others show the input action name (<span class="mono">IA_MoveForward</span> &rarr; <em>Move Forward</em>).</li>
-    <li>Unreal Engine 5.8, tested on Windows (Win64). The runtime uses engine APIs; other platforms have not been validated.</li>
+    <li>Unreal Engine 5.8, tested on Windows (Win64).</li>
     <li>Input-mode queries and native key-profile restrictions determine the active command list. <span class="mono">Include Inactive</span> also lists other registered commands. Conflict checks respect which contexts can currently be active together.</li>
     <li>Keyboard and gamepad contexts can be separate. Registration and reload retain customized or cleared columns. Editing a prepared context updates defaults and metadata while preserving player choices under stable mapping names.</li>
-    <li>Optional <a href="/keyboardautolayout/">Keyboard Auto Layout</a> integration: automatic keyboard defaults follow the layout; customized keys remain fixed and the menu displays their physical key names. Selecting the current default, or using Reset, restores automatic behavior. Each plugin works independently.</li>
+    <li>Optional <a href="../keyboardautolayout/">Keyboard Auto Layout</a> integration: developer defaults follow the current layout. A player’s chosen key keeps its label even if it matches the current default. <strong>Reset</strong> restores the layout-aware default. Cleared slots stay cleared; mouse, gamepad and excluded bindings stay literal.</li>
+    <li>Without Keyboard Auto Layout, keys stay literal. Picking the developer’s current default is treated as a reset.</li>
+    <li>If the keyboard layout changes during a conflict prompt, the pending choice is cancelled. Choose the key again on the current layout.</li>
   </ul>
 
   </div>

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#14181e">
 <script src="../assets/theme.js"></script>
 <title>Keyboard Auto Layout | GameFeel Studio</title>
-<meta name="description" content="Unreal Engine plugin: Enhanced Input keyboard bindings follow every player's keyboard by physical key position. WASD becomes ZQSD on AZERTY and stays WASD on Russian or Japanese keyboards. Enable it and play, no setup.">
+<meta name="description" content="Unreal Engine plugin: Enhanced Input keyboard bindings follow every player's keyboard by physical key position. WASD becomes ZQSD on AZERTY and stays WASD on Russian or Japanese keyboards. Choose your authoring layout once, then let Windows keyboard layouts adapt automatically.">
 <link rel="canonical" href="https://gamefeelstudio.com/keyboardautolayout/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,10 +177,10 @@ details.ref[open] > summary::after { content: "  \2212"; }
     <section class="product-intro" aria-labelledby="product-title">
       <div class="product-copy">
         <p class="product-name"><img src="../assets/plugins/keyboard-auto-layout.png" width="48" height="48" alt=""> <span>Keyboard Auto Layout<small>Keyboard layouts</small></span></p>
-        <h1 id="product-title">Enable it.<br>Press Play.</h1>
-        <p class="product-description">Author your controls once. On Windows, WASD becomes ZQSD on AZERTY automatically, and movement stays under the same fingers even if the player switches layouts mid-game.</p>
+        <h1 id="product-title">Set it once.<br>Play on any layout.</h1>
+        <p class="product-description">Author your controls once. On Windows, WASD becomes ZQSD on AZERTY and stays under the same fingers when the player switches layouts. Shortcuts like M for Map can keep their letter.</p>
         <div class="product-actions">
-          <a class="button button-primary" href="#setup">See the two-step setup <span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" href="#setup">See the quick setup <span aria-hidden="true">↓</span></a>
           <a class="product-link" href="#layouts">See the layouts <span aria-hidden="true">↘</span></a>
         </div>
         <p class="product-facts">Unreal Engine 5.8 · Windows · Enhanced Input</p>
@@ -210,18 +210,20 @@ details.ref[open] > summary::after { content: "  \2212"; }
 
   <h2 id="setup">Setup</h2>
   <div class="steps">
-    <div class="step"><div class="n">1</div><div><strong>Enable the plugin</strong><span>Enhanced Input comes with it.</span></div></div>
-    <div class="step"><div class="n">2</div><div><strong>Press Play</strong><span>Every mapping context is adapted. Nothing to write.</span></div></div>
+    <div class="step"><div class="n">1</div><div><strong>Enable the plugin</strong><span>Restart the editor. Enhanced Input is enabled with it.</span></div></div>
+    <div class="step"><div class="n">2</div><div><strong>Tell it how you authored your controls</strong><span>In the first-run window, choose your Base Layout (QWERTY for Unreal’s templates). Tick contexts or actions whose shortcuts should keep their letters, such as M for Map.</span></div></div>
+    <div class="step"><div class="n">3</div><div><strong>Press Play</strong><span>Your movement keys follow the current Windows layout automatically.</span></div></div>
   </div>
-  <p class="small">Bindings authored on another layout, such as ZQSD on AZERTY? Set <strong>Base Layout</strong> in <strong>Project Settings &rarr; Plugins &rarr; Keyboard Auto Layout</strong>. If your own keyboard isn’t QWERTY, the editor offers it once.</p>
+  <p class="small">Reopen the window from <strong>Tools → Keyboard Auto Layout Setup</strong>. The same options are available in <strong>Project Settings → Plugins → Keyboard Auto Layout</strong>.</p>
+  <p class="note"><strong>Try the demo.</strong> Enable <strong>Show Plugin Content</strong> in the Content Browser, open <code>Map_KeyboardAutoLayoutDemo</code> under <code>KeyboardAutoLayout/Demo/Maps</code>, then press Play and switch layouts with <strong>Win+Space</strong>. The keys shown on screen update with the layout.</p>
 
   <h2 id="features">Why it just works</h2>
   <div class="features">
-    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Zero setup</strong><p>Every context added through Enhanced Input follows the keyboard. No Blueprint, no C++.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Automatic after setup</strong><p>Enhanced Input contexts follow the keyboard at runtime. No Blueprint or C++ wiring is required.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>Every layout</strong><p>Uses the exact Windows layout: regional variants, Colemak, Bépo, Turkish F, Russian, Japanese…</p></div>
     <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><strong>Live switching</strong><p>Win+Space or Alt+Shift mid-game? Bindings update on the next frame, with no polling.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>Assets untouched</strong><p>Your Input Mapping Contexts are never modified: Enhanced Input gets an adapted copy.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>Players stay in control</strong><p>Rebinding menus show the adapted defaults, and a key the player chose is kept on every layout.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>Players stay in control</strong><p>Rebinding menus show the adapted defaults, and a key the player chose keeps its letter wherever the layout can produce it.</p></div>
     <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 15V9h3a2 2 0 010 4H8" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>The right key in prompts</strong><p>“Press Z to move forward” on AZERTY, from one Blueprint node.</p></div>
   </div>
   <p class="small">Mouse, gamepad, Space, arrows and F-keys keep their keys: they sit in the same place on every keyboard.</p>
@@ -266,7 +268,7 @@ details.ref[open] > summary::after { content: "  \2212"; }
     </div>
     <p class="note">Bind this event on <span class="mono">Get Keyboard Auto Layout Subsystem</span>.</p>
   </div>
-  <p class="small"><strong>Keep literal shortcuts</strong>, such as M for the map: add the action to <strong>Excluded Input Actions</strong>, or a whole context to <strong>Excluded Mapping Contexts</strong> (advanced settings).</p>
+  <p class="small"><strong>Keep literal shortcuts</strong>, such as M for the map: add the action to <strong>Actions Without Auto Remapping</strong>, or a whole context to <strong>Contexts Without Auto Remapping</strong>.</p>
 
   <details class="ref">
     <summary>API reference</summary>
@@ -290,7 +292,10 @@ details.ref[open] > summary::after { content: "  \2212"; }
       <table class="fields">
         <tr><td class="sig pure">GetEffectiveKeyForAction</td><td class="doc">Pure · the first key mapped to an action for this player after adaptation and rebinding. <span class="mono">Keyboard Only</span> (default on) ignores mouse and gamepad keys. Invalid when nothing matches.</td></tr>
         <tr><td class="sig event">OnEffectiveKeyboardMappingsChanged</td><td class="doc">Fires after Enhanced Input rebuilds the player’s mappings: layout change, context change or rebinding.</td></tr>
-        <tr><td class="sig pure">GetEffectiveMappingContext</td><td class="doc">Pure · returns the retained context after translation for this local player, or the supplied source if none is cached. Integration code can inspect private bindings without relying on temporary global redirects.</td></tr>
+        <tr><td class="sig pure">GetEffectiveMappingsForAction</td><td class="doc">Every applied mapping for one action, in context priority order. Useful for showing all four directions of a 2D movement action.</td></tr>
+        <tr><td class="sig pure">GetAllEffectiveMappings</td><td class="doc">Every applied mapping from active contexts, in priority order. Both list nodes include action, key, mappable name and display details, modifiers and triggers. They skip empty placeholders and can optionally filter to keyboard keys.</td></tr>
+        <tr><td class="sig pure">GetEffectiveMappingContext</td><td class="doc">The retained context after layout translation for this local player, or the supplied source if none is cached. With Easy Input Rebind, rebindable entries can be empty placeholders. Use the applied-mapping nodes above for prompts and controls lists.</td></tr>
+        <tr><td class="sig pure">GetEffectiveMappingKey</td><td class="doc">Translates one authored key using its context and action, including when that context is temporarily inactive. For the player’s final binding, read the applied mappings instead.</td></tr>
       </table>
     </div>
   </div>
@@ -312,8 +317,8 @@ details.ref[open] > summary::after { content: "  \2212"; }
     <div class="body">
       <table class="fields">
         <tr><td class="sig">Base Layout</td><td class="doc">The layout your mapping contexts were authored for: QWERTY (default), AZERTY, QWERTZ or Dvorak.</td></tr>
-        <tr><td class="sig">Excluded Mapping Contexts</td><td class="doc"><em>Advanced</em> · contexts that keep their authored keys.</td></tr>
-        <tr><td class="sig">Excluded Input Actions</td><td class="doc"><em>Advanced</em> · actions that keep their authored keys in every context.</td></tr>
+        <tr><td class="sig">Contexts Without Auto Remapping</td><td class="doc">Contexts that keep their authored keys.</td></tr>
+        <tr><td class="sig">Actions Without Auto Remapping</td><td class="doc">Actions that keep their authored keys in every context.</td></tr>
       </table>
     </div>
   </div>
@@ -322,11 +327,11 @@ details.ref[open] > summary::after { content: "  \2212"; }
   <h2 id="notes">Good to know</h2>
   <ul class="small">
     <li>Windows only (Win64): detection uses the Windows keyboard layout. Dedicated servers skip it.</li>
-    <li>Uses Enhanced Input user settings for player bindings. Automatic defaults follow the keyboard layout; customized keys remain fixed.</li>
-    <li>Optional <a href="/easyinputrebind/">Easy Input Rebind</a> integration: prepare contexts and use the menu as usual. Each plugin also works independently. Choosing the current default in the rebind menu, or using Reset, restores automatic layout behavior.</li>
-    <li>Explicit choices equal to an authored or adapted default are saved as <code>KeyboardAutoLayout_Explicit_&lt;Key&gt;</code>. Keep Keyboard Auto Layout enabled in released games that use these saved bindings.</li>
+    <li>Uses Enhanced Input user settings for player bindings. Automatic defaults follow the keyboard layout. Customized keys keep their label, falling back to the same physical position if the current layout cannot produce that key.</li>
+    <li>Optional <a href="/easyinputrebind/">Easy Input Rebind</a> integration: prepare contexts and use the menu as usual. Each plugin also works independently. Choosing a key keeps it as the player’s choice, even if it matches the current default. Reset restores the default on the current layout, and cleared slots stay cleared.</li>
+    <li>Explicit choices equal to an authored or adapted default are saved as <code>KeyboardAutoLayout_Explicit_&lt;Key&gt;</code>. Earlier <code>KeyboardAutoLayout_Physical_</code> aliases migrate on load. Keep Keyboard Auto Layout enabled in released games that use these saved bindings.</li>
     <li>Context edits refresh runtime copies while preserving the original input actions. Changes to key settings, modifiers, triggers and input-mode queries are included.</li>
-    <li>The one-time Base Layout question lives in an editor-only module: none of it ships in your game.</li>
+    <li>The first-run setup window lives in an editor-only module: none of it ships in your game.</li>
   </ul>
 
   </div>

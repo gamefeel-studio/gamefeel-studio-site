@@ -136,3 +136,21 @@
   .fireplay-first-call { grid-template-columns: 1fr; }
   .fireplay-blueprint { width: min(100%, 260px); }
 }
+
+.rebind-menu-preview { min-width: 0; margin: 0; }
+.rebind-menu-capture { position: relative; overflow: hidden; aspect-ratio: 998 / 539; border: 1px solid var(--card-line); border-radius: 12px; background: #222b36; }
+.rebind-menu-capture img { position: absolute; top: -42.7%; left: -85.2%; width: 192.4%; height: auto; max-width: none; }
+.rebind-menu-preview figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.rebind-steps, .rebind-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; }
+.rebind-steps { list-style: none; counter-reset: rebind-step; }
+.rebind-steps li, .rebind-benefits > div { margin: 0; padding: 16px; border: 1px solid var(--card-line); border-radius: var(--r); background: var(--card); }
+.rebind-steps li { counter-increment: rebind-step; }
+.rebind-steps li > strong::before { content: counter(rebind-step); display: grid; place-items: center; width: 26px; height: 26px; margin-bottom: 10px; border: 1px solid var(--featured-line); border-radius: 50%; color: var(--accent-ink); background: var(--featured); font-size: 13px; }
+.rebind-steps li > strong, .rebind-benefits strong { color: var(--ink); }
+.rebind-steps p, .rebind-benefits p, .rebind-demo p { margin: 6px 0 0; font-size: 14px; }
+.rebind-demo { margin: 24px 0; padding: 18px; border-radius: var(--r); border: 1px solid var(--featured-line); background: var(--featured); }
+.rebind-demo h3 { margin: 0; font: 800 18px/1.35 var(--display); }
+.rebind-guide-nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 24px 0 36px; border-bottom: 1px solid var(--line); padding-bottom: 14px; font-size: 13px; font-weight: 700; }
+@media (max-width: 640px) {
+  .rebind-steps, .rebind-benefits { grid-template-columns: 1fr; }
+}
